@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.provider.CalendarContract
 import fr.auborddulit.fridgedoor.data.ConfigStore
+import fr.auborddulit.fridgedoor.sources.AgendulaSource
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -86,6 +87,11 @@ class ChangeJob : JobService() {
                 .addTriggerContentUri(
                     JobInfo.TriggerContentUri(Uri.parse("content://org.tasks"), JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS),
                 )
+                .apply {
+                    for (uri in AgendulaSource.CHANGE_URIS) {
+                        addTriggerContentUri(JobInfo.TriggerContentUri(uri, JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS))
+                    }
+                }
                 .setTriggerContentUpdateDelay(3_000L)
                 .setTriggerContentMaxDelay(15_000L)
                 .build()

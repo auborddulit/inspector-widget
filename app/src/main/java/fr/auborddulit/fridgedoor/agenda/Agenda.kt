@@ -23,14 +23,18 @@ data class AgendaItem(
     val allDay: Boolean,
     val color: Int,
     val location: String? = null,
-    /** Agenda ou liste d'origine ([Sources.calendar] / [Sources.taskList]) : symbole, réglages. */
+    /** Agenda ou liste d'origine ([Sources.calendar] / [Sources.taskList] / [Sources.agendulaList]) : symbole, réglages. */
     val source: String = "",
+    /** Tâche répétée d'Agendula : l'occurrence (son ancre RECURRENCE-ID), pour l'ouvrir. */
+    val occurrence: Long? = null,
 )
 
-/** Clés des agendas et des listes de tâches, pour les réglages par source (symbole…). */
+/** Clés des agendas et des listes de tâches (Tasks.org, Agendula), pour les réglages par source (symbole…). */
 object Sources {
     fun calendar(id: Long) = "cal:$id"
     fun taskList(id: Long) = "list:$id"
+    fun agendulaList(id: Long) = "agendula:$id"
+    fun isAgendula(source: String) = source.startsWith("agendula:")
 }
 
 /** Une ligne du widget. */

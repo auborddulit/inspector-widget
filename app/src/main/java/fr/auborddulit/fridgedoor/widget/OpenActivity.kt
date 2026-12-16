@@ -10,9 +10,10 @@ import android.os.Bundle
 import android.provider.CalendarContract
 import android.widget.Toast
 import fr.auborddulit.fridgedoor.R
+import fr.auborddulit.fridgedoor.sources.AgendulaSource
 
 /**
- * Relais invisible : le widget ne peut pas ouvrir directement l'agenda ou Tasks.org
+ * Relais invisible : le widget ne peut pas ouvrir directement l'agenda, Tasks.org ou Agendula
  * (Android 14+ refuse les liens modifiables sans destinataire). Il ouvre cette activité,
  * qui ouvre à son tour l'événement, la tâche ou le jour touché, puis se ferme.
  */
@@ -21,7 +22,10 @@ class OpenActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val data = intent.data
-        if (data != null) {
+        val agendulaTask = intent.getLongExtra(EXTRA_AGENDULA_TASK, -1L)
+        if (agendulaTask >= 0) {
+            openAgendula(agendulaTask, intent.getLongExtra(EXTRA_AGENDULA_OCCURRENCE, -1L).takeIf { it >= 0 })
+        } else if (data != null) {
             val view = Intent(Intent.ACTION_VIEW, data).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             for (key in listOf(CalendarContract.EXTRA_EVENT_BEGIN_TIME, CalendarContract.EXTRA_EVENT_END_TIME)) {
                 if (intent.hasExtra(key)) view.putExtra(key, intent.getLongExtra(key, 0L))
@@ -40,7 +44,26 @@ class OpenActivity : Activity() {
         finish()
     }
 
+    /** Agendula n'ouvre pas de lien vers une tâche : on lance son écran principal avec le numéro de la tâche. */
+    private fun openAgendula(taskId: Long, occurrence: Long?) {
+        val pkg = AgendulaSource.installed(this)
+        if (pkg == null) {
+            Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            startActivity(AgendulaSource.viewIntent(pkg, taskId, occurrence).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+        } catch (e: SecurityException) {
+            Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     companion object {
+        private const val EXTRA_AGENDULA_TASK = "fr.auborddulit.fridgedoor.extra.AGENDULA_TASK"
+        private const val EXTRA_AGENDULA_OCCURRENCE = "fr.auborddulit.fridgedoor.extra.AGENDULA_OCCURRENCE"
+
         /** Modèle commun à toutes les lignes ; chaque ligne y ajoute son adresse ([fillIn]). */
         fun template(context: Context, widgetId: Int): PendingIntent = PendingIntent.getActivity(
             context,
@@ -50,5 +73,10 @@ class OpenActivity : Activity() {
         )
 
         fun fillIn(uri: Uri): Intent = Intent().setData(uri)
+
+        /** Une tâche d'Agendula ([occurrence] : celle d'une tâche répétée). */
+        fun fillInAgendula(taskId: Long, occurrence: Long?): Intent = Intent()
+            .putExtra(EXTRA_AGENDULA_TASK, taskId)
+            .apply { if (occurrence != null) putExtra(EXTRA_AGENDULA_OCCURRENCE, occurrence) }
     }
 }
