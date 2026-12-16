@@ -14,6 +14,8 @@ data class WidgetConfig(
     // ------------------------------------------------------------------ sources
     val calendars: Set<Long> = emptySet(),
     val taskLists: Set<Long> = emptySet(),
+    /** Listes d'Agendula (leurs numéros ne sont pas ceux de Tasks.org). */
+    val agendulaLists: Set<Long> = emptySet(),
     val days: Int = 90,
     val refreshMinutes: Int = 10,
     // ------------------------------------------------------------------ dates en en-tête
@@ -44,7 +46,7 @@ data class WidgetConfig(
     /** Épaisseur de la barre, en dp. */
     val barWidth: Int = 5,
     /**
-     * Symbole par agenda ou liste (clé : Sources.calendar / Sources.taskList) → caractère (★, ♥, ☐…),
+     * Symbole par agenda ou liste (clé : Sources.calendar / Sources.taskList / Sources.agendulaList) → caractère (★, ♥, ☐…),
      * utilisé avec [MARK_SYMBOL] ; sans symbole choisi : [DEFAULT_SYMBOL].
      */
     val symbols: Map<String, String> = emptyMap(),
@@ -64,6 +66,7 @@ data class WidgetConfig(
         .put("version", 1)
         .put("calendars", JSONArray(calendars.sorted()))
         .put("taskLists", JSONArray(taskLists.sorted()))
+        .put("agendulaLists", JSONArray(agendulaLists.sorted()))
         .put("days", days)
         .put("refreshMinutes", refreshMinutes)
         .put("showHeaders", showHeaders)
@@ -102,6 +105,7 @@ data class WidgetConfig(
             return WidgetConfig(
                 calendars = ids("calendars", d.calendars),
                 taskLists = ids("taskLists", d.taskLists),
+                agendulaLists = ids("agendulaLists", d.agendulaLists),
                 days = o.optInt("days", d.days).coerceIn(1, 3650),
                 refreshMinutes = o.optInt("refreshMinutes", d.refreshMinutes).coerceIn(1, 1440),
                 showHeaders = o.optBoolean("showHeaders", d.showHeaders),

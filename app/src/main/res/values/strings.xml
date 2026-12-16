@@ -33,6 +33,10 @@
     <string name="tasks_not_installed">Tasks.org is not installed.</string>
     <string name="allow_tasks">Allow Tasks.org access</string>
     <string name="no_task_lists">No task lists in Tasks.org.</string>
+    <string name="agendula">Tasks (Agendula)</string>
+    <string name="agendula_not_installed">Agendula is not installed.</string>
+    <string name="allow_agendula">Allow Agendula access</string>
+    <string name="no_agendula_lists">No task lists in Agendula. If Agendula keeps its tasks in Tasks.org, choose them above.</string>
     <string name="undated_tasks">Show tasks without a date (at the top)</string>
     <string name="section_period">Period</string>
     <string name="days_shown">Days shown</string>

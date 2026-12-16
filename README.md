@@ -6,7 +6,7 @@ Un widget d'agenda Android, simple : **tes événements et tes tâches à venir,
 comme la page aimantée sur la porte du frigo.
 
 Il remplace [Todo Agenda](https://github.com/andstatus/todoagenda) pour un usage précis :
-quelques agendas (synchronisés par DAVx5, par exemple), une liste de tâches Tasks.org,
+quelques agendas (synchronisés par DAVx5, par exemple), des listes de tâches Tasks.org ou Agendula,
 une liste qui défile. Le code est réécrit à neuf, bien plus petit ; seuls les réglages utiles sont
 gardés, et ceux de Todo Agenda **s'importent** directement.
 
@@ -14,11 +14,11 @@ gardés, et ceux de Todo Agenda **s'importent** directement.
 
 | | |
 |---|---|
-| **Sources** | agendas du téléphone (anniversaires compris, s'ils sont dans un agenda) ; listes de tâches de Tasks.org |
+| **Sources** | agendas du téléphone (anniversaires compris, s'ils sont dans un agenda) ; listes de tâches de Tasks.org et d'[Agendula](https://codeberg.org/jlmakiola/agendula) |
 | **Liste** | dates en en-tête (« SATURDAY, FEBRUARY 6, 2027 », format libre), journées entières d'abord, puis par heure |
 | **Éléments** | couleur de l'agenda par une barre ou par un symbole (un caractère choisi par agenda ou liste), titre, heure de début et de fin, lieu, « in 2 days », « Day 2/3 » sur plusieurs jours |
-| **Tâches** | à leur échéance ; en retard : aujourd'hui ; sans date : tout en haut, au-dessus de la date du jour |
-| **Toucher** | un événement l'ouvre dans l'agenda, une tâche dans Tasks.org, une date ouvre ce jour dans l'agenda |
+| **Tâches** | à leur échéance ; en retard : aujourd'hui ; sans date : tout en haut, au-dessus de la date du jour ; une tâche répétée d'Agendula à chacune de ses occurrences, à partir d'aujourd'hui |
+| **Toucher** | un événement l'ouvre dans l'agenda, une tâche dans Tasks.org ou Agendula, une date ouvre ce jour dans l'agenda |
 | **Mise à jour** | dès qu'un agenda change, toutes les N minutes, et juste après minuit |
 
 ## Réglages (par widget)
@@ -40,7 +40,7 @@ en emoji couleur, et remplace l'emoji écrit en tête des titres de son agenda :
 
 1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `TheFridgeDoor.apk`.
 2. Appui long sur l'accueil › Widgets › The Fridge Door. Les réglages s'ouvrent : autoriser l'accès
-   aux agendas (et à Tasks.org), importer les réglages de Todo Agenda si besoin, puis « Save ».
+   aux agendas (et à Tasks.org ou Agendula), importer les réglages de Todo Agenda si besoin, puis « Save ».
 
 Chaque push sur `main` lance les tests, compile l'APK (GitHub Actions), publie une version
 numérotée (`vX.Y.N`, préfixe dans `gradle.properties`) et met à jour `latest`.
@@ -56,9 +56,9 @@ signé avec une clé de debug et rien n'est publié.
 ```
 app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ format/    DatePattern : format libre des dates ; CharSymbols : symboles (testés)
-├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; TimeUntil, Titles (testés)
+├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; Occurrences, TimeUntil, Titles (testés)
 ├─ data/      WidgetConfig (réglages d'un widget, JSON, testé), ConfigStore
-├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org)
+├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula)
 ├─ widget/    AgendaWidget, Renderer (mise en forme), Scheduler (mises à jour), OpenActivity (relais)
 ├─ settings/  ConfigActivity (réglages), TodoAgendaImport (testé), ColorPickerDialog, SymbolPickerDialog
 └─ MainActivity

@@ -39,6 +39,7 @@ import fr.auborddulit.fridgedoor.data.ConfigStore
 import fr.auborddulit.fridgedoor.data.WidgetConfig
 import fr.auborddulit.fridgedoor.format.CharSymbols
 import fr.auborddulit.fridgedoor.format.DatePattern
+import fr.auborddulit.fridgedoor.sources.AgendulaSource
 import fr.auborddulit.fridgedoor.sources.CalendarSource
 import fr.auborddulit.fridgedoor.sources.TasksOrgSource
 import fr.auborddulit.fridgedoor.widget.Scheduler
@@ -161,8 +162,28 @@ class ConfigActivity : Activity() {
                         config = config.copy(taskLists = if (on) config.taskLists + l.id else config.taskLists - l.id)
                     }
                 }
-                toggle(R.string.undated_tasks, config.undatedTasks) { config = config.copy(undatedTasks = it) }
             }
+        }
+
+        subheading(R.string.agendula)
+        when {
+            !AgendulaSource.isInstalled(this) -> note(getString(R.string.agendula_not_installed))
+            !AgendulaSource.hasPermission(this) -> button(getString(R.string.allow_agendula)) {
+                AgendulaSource.permissionToRequest(this)?.let { requestPermissions(arrayOf(it), REQ_AGENDULA) }
+            }
+            else -> {
+                val lists = AgendulaSource.lists(this)
+                if (lists.isEmpty()) note(getString(R.string.no_agendula_lists))
+                for (l in lists) {
+                    sourceCheck(Sources.agendulaList(l.id), symbols, l.title, l.account, l.color, l.id in config.agendulaLists) { on ->
+                        config = config.copy(agendulaLists = if (on) config.agendulaLists + l.id else config.agendulaLists - l.id)
+                    }
+                }
+            }
+        }
+
+        if (TasksOrgSource.hasPermission(this) || AgendulaSource.hasPermission(this)) {
+            toggle(R.string.undated_tasks, config.undatedTasks) { config = config.copy(undatedTasks = it) }
         }
     }
 
@@ -564,5 +585,6 @@ class ConfigActivity : Activity() {
         const val REQ_CALENDAR = 1
         const val REQ_TASKS = 2
         const val REQ_IMPORT = 3
+        const val REQ_AGENDULA = 4
     }
 }

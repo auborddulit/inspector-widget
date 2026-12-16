@@ -32,6 +32,10 @@
     <string name="tasks_not_installed">Tasks.org n\'est pas installé.</string>
     <string name="allow_tasks">Autoriser l\'accès à Tasks.org</string>
     <string name="no_task_lists">Aucune liste de tâches dans Tasks.org.</string>
+    <string name="agendula">Tâches (Agendula)</string>
+    <string name="agendula_not_installed">Agendula n\'est pas installé.</string>
+    <string name="allow_agendula">Autoriser l\'accès à Agendula</string>
+    <string name="no_agendula_lists">Aucune liste de tâches dans Agendula. Si Agendula garde ses tâches dans Tasks.org, choisis-les plus haut.</string>
     <string name="undated_tasks">Afficher les tâches sans date (tout en haut)</string>
     <string name="section_period">Période</string>
     <string name="days_shown">Jours affichés</string>
