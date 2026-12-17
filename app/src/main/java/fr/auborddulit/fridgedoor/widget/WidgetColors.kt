@@ -46,11 +46,19 @@ class WidgetColors(context: Context, config: WidgetConfig) {
     private fun kit(@ColorRes res: Int, alpha: Int = 0xFF): Tint =
         fixedPalette?.let { Tint.Fixed(withAlpha(it.getColor(res), alpha)) } ?: Tint.Res(res)
 
-    val text: Tint = kit(Kit.color.kit_texte)
-    val soft: Tint = kit(Kit.color.kit_texte_secondaire)
+    /**
+     * Sur fond transparent, le texte clair reste blanc (comme avant le kit), le texte sombre prend
+     * le texte du kit en thème clair ; le texte secondaire est le même, un peu transparent.
+     */
+    private val fixedText: Int? = fixedPalette?.let {
+        if (config.textTone == Look.TEXTE_CLAIR) WHITE else it.getColor(Kit.color.kit_texte)
+    }
+
+    val text: Tint = fixedText?.let { Tint.Fixed(it) } ?: Tint.Res(Kit.color.kit_texte)
+    val soft: Tint = fixedText?.let { Tint.Fixed(withAlpha(it, 0xC0)) } ?: Tint.Res(Kit.color.kit_texte_secondaire)
 
     /** Repère d'un agenda sans couleur. */
-    val neutralMark: Tint = kit(Kit.color.kit_texte_attenue)
+    val neutralMark: Tint = fixedText?.let { Tint.Fixed(withAlpha(it, 0x80)) } ?: Tint.Res(Kit.color.kit_texte_attenue)
 
     private val custom = config.headerColor == Look.COULEUR_PERSO
     private val accent = Palette.of(config.headerColor)
@@ -75,6 +83,8 @@ class WidgetColors(context: Context, config: WidgetConfig) {
     }
 
     companion object {
+        private const val WHITE = 0xFFFFFFFF.toInt()
+
         /** Un contexte en mode sombre ([night]) ou clair, pour lire une couleur dans sa version fixe. */
         fun forcedMode(context: Context, night: Boolean): Context {
             val c = Configuration(context.resources.configuration)

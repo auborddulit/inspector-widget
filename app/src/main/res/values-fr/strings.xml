@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Textes en français. Mêmes clés que values/strings.xml (anglais). -->
+<!-- Textes en français. Mêmes clés que values/strings.xml (anglais). Textes communs : ceux du kit (@string/kit_…). -->
 <resources>
+    <!-- Nom et signature -->
+    <string name="signature">Le frigo n\'oublie rien.</string>
     <string name="widget_description">Tes événements et tâches à venir, jour par jour</string>
+    <!-- Widget -->
     <string name="today">Aujourd\'hui</string>
     <string name="tomorrow">Demain</string>
     <string name="yesterday">Hier</string>
@@ -9,91 +12,127 @@
     <string name="day_x_of_y">Jour %1$d/%2$d</string>
     <string name="overdue">En retard</string>
     <string name="empty_setup">Touche pour régler ce widget</string>
-    <string name="empty_permission">Accès à l\'agenda nécessaire — touche pour l\'autoriser</string>
+    <string name="empty_permission">Accès aux agendas nécessaire. Touche pour l\'autoriser.</string>
     <string name="empty_nothing">Rien à venir</string>
-    <string name="no_app_to_open">Aucune app pour ouvrir ceci</string>
-    <string name="main_help">Ajoute le widget depuis l\'écran d\'accueil : appui long sur un endroit vide, Widgets, puis The Fridge Door. Ses réglages s\'ouvrent à l\'ajout ; tu peux les rouvrir d\'ici, ou avec le crayon de ton launcher.</string>
-    <string name="main_no_widget">Pas encore de widget sur l\'accueil.</string>
-    <string name="main_configure">Réglages du widget %1$d</string>
-    <string name="config_subtitle">Réglages du widget. Rien n\'est enregistré avant « Enregistrer ».</string>
-    <string name="action_cancel">Annuler</string>
+    <string name="no_app_to_open">Aucune appli ne peut ouvrir ceci.</string>
+    <!-- Accueil -->
+    <string name="main_widgets">Mes widgets</string>
+    <string name="main_no_widget">Aucun widget pour l\'instant.</string>
+    <string name="main_how_to_add">Pour en poser un : appui long sur un espace libre de l\'écran d\'accueil, puis Widgets › The Fridge Door.</string>
+    <string name="main_settings_where">Ses réglages s\'ouvrent dès que tu le poses. Tu les retrouveras ici, ou en touchant longuement le widget, puis le crayon.</string>
+    <string name="widget_n">Widget %1$d</string>
+    <string name="main_not_set_up">Pas encore réglé</string>
+    <string name="main_no_source">Aucune source choisie</string>
+    <string name="main_background">fond %1$s</string>
+    <string name="main_tap_widget">Touche un widget pour changer ses réglages.</string>
+    <string name="main_add_another">Pour en poser un autre : appui long sur un espace libre de l\'écran d\'accueil, puis Widgets › The Fridge Door.</string>
+    <string name="main_what_it_does">Le widget montre tes événements et tes tâches à venir, jour par jour. Il lit les agendas du téléphone, et les tâches de Tasks.org et d\'Agendula.</string>
+    <!-- Réglages de l'appli -->
+    <string name="settings_widgets">Widgets</string>
+    <string name="refresh_every">Actualiser toutes les</string>
+    <string name="refresh_help">Pour tous les widgets. Ils se mettent aussi à jour dès qu\'un agenda change, et juste après minuit.</string>
+    <string name="app_language_help">Pour l\'appli. La langue du widget (dates, « Aujourd\'hui »…) se règle dans chaque widget.</string>
+    <!-- À propos -->
+    <string name="about_whats_new_help">Les versions publiées sur GitHub</string>
+    <string name="about_nothing_sent_detail">Elle lit tes agendas et tes tâches (Tasks.org, Agendula) sur le téléphone, pour les afficher. Elle ne les envoie jamais.</string>
+    <string name="about_libraries_description">Bibliothèques : %1$d. Touche pour les afficher.</string>
+    <string name="about_credit">Remplace Todo Agenda, de yvolk (andstatus), dont elle importe les réglages.</string>
+    <!-- Réglages d'un widget -->
+    <string name="preview_caption">%1$s · avec tes vrais agendas</string>
+    <string name="config_applied_now">Chaque réglage s\'applique tout de suite.</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_ok">OK</string>
-    <string name="setting_value">%1$s : %2$s</string>
-    <string name="percent">%1$d %%</string>
-    <string name="minutes_short">%1$d min</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="percent">%1$d %%</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="dp_value">%1$d dp</string>
     <string name="section_sources">Sources</string>
     <string name="calendar_permission_needed">Le widget a besoin d\'accéder à tes agendas pour afficher tes événements.</string>
     <string name="allow_calendar">Autoriser l\'accès aux agendas</string>
-    <string name="import_todoagenda">Importer les réglages de Todo Agenda…</string>
-    <string name="calendars">Agendas</string>
     <string name="no_calendars">Aucun agenda sur ce téléphone.</string>
-    <string name="tasks">Tâches (Tasks.org)</string>
+    <string name="tasks">Tâches · Tasks.org</string>
     <string name="tasks_not_installed">Tasks.org n\'est pas installé.</string>
     <string name="allow_tasks">Autoriser l\'accès à Tasks.org</string>
     <string name="no_task_lists">Aucune liste de tâches dans Tasks.org.</string>
-    <string name="agendula">Tâches (Agendula)</string>
+    <string name="agendula">Tâches · Agendula</string>
     <string name="agendula_not_installed">Agendula n\'est pas installé.</string>
     <string name="allow_agendula">Autoriser l\'accès à Agendula</string>
     <string name="no_agendula_lists">Aucune liste de tâches dans Agendula. Si Agendula garde ses tâches dans Tasks.org, choisis-les plus haut.</string>
-    <string name="undated_tasks">Afficher les tâches sans date (tout en haut)</string>
+    <string name="undated_tasks">Tâches sans date</string>
+    <string name="undated_tasks_help">Tout en haut, au-dessus de la date du jour</string>
+    <string name="import_todoagenda">Importer les réglages de Todo Agenda</string>
+    <string name="import_not_todoagenda">Ce fichier n\'est pas une sauvegarde des réglages de Todo Agenda. Choisis le fichier .json enregistré par Todo Agenda.</string>
+    <string name="import_done">Réglages de Todo Agenda importés.</string>
+    <string name="import_done_missing">Réglages importés. Introuvables sur ce téléphone : %1$s</string>
+    <string name="import_unreadable">Ce fichier ne peut pas être lu. Copie-le sur le téléphone, puis réessaie.</string>
+    <string name="symbols_help">Touche le symbole à côté d\'un agenda ou d\'une liste pour le choisir (★ ♥ ☐ ✈…, ou n\'importe quel caractère) ; ● sinon. Il prend la couleur de son agenda et remplace l\'emoji en tête de ses titres (🎂 des anniversaires…).</string>
+    <string name="symbol_of">Symbole de %1$s</string>
+    <string name="symbol_other">Ou tape n\'importe quel caractère :</string>
+    <string name="symbol_other_hint">par exemple ✻ ⚘ ou une lettre</string>
+    <string name="symbol_none">Pas de symbole</string>
     <string name="section_period">Période</string>
     <string name="days_shown">Jours affichés</string>
-    <string name="refresh_every">Rafraîchir toutes les</string>
     <string name="section_headers">Dates en en-tête</string>
     <string name="show_headers">Afficher les dates</string>
-    <string name="header_format">Format de la date</string>
-    <string name="header_format_help">Lettres : EEEE jour, EEE jour court, d jour du mois, MMMM mois, MMM mois court, yyyy année, \'texte\' tel quel. En plus : BBB = Aujourd\'hui / Demain / Hier, b = jours depuis aujourd\'hui.</string>
-    <string name="examples">Exemples…</string>
-    <string name="format_invalid">Format invalide : %1$s</string>
+    <string name="header_format">Format</string>
+    <string name="header_format_help">Lettres : EEEE jour, EEE jour court, d jour du mois, MMMM mois, MMM mois court, yyyy année, \'texte\' tel quel. En plus : BBB = Aujourd\'hui / Demain / Hier, b = jours depuis aujourd\'hui.</string>
+    <string name="format_preview">Aperçu : %1$s</string>
+    <string name="examples">Exemples de formats</string>
+    <string name="format_invalid">Format invalide : %1$s</string>
     <string name="uppercase">Majuscules</string>
     <string name="header_line">Trait sous la date</string>
-    <string name="widget_language">Langue du widget (dates, Aujourd\'hui, dans 2 jours…)</string>
-    <string name="language_phone">Langue du téléphone</string>
+    <string name="widget_language">Langue du widget</string>
+    <string name="widget_language_help">Pour les dates, « Aujourd\'hui », « dans 2 jours »…</string>
+    <string name="language_phone">Téléphone</string>
     <string name="section_entries">Événements et tâches</string>
     <string name="show_end_time">Heure de fin</string>
     <string name="show_location">Lieu</string>
-    <string name="show_time_until">Délai (dans 2 jours, dans 3 h)</string>
+    <string name="show_time_until">Délai (« dans 2 jours »)</string>
     <string name="multiline_title">Titres sur plusieurs lignes</string>
     <string name="hide_ended">Masquer les événements terminés</string>
-    <string name="end_of_list_message">« (fin de la liste) » en bas</string>
-    <string name="section_appearance">Apparence</string>
-    <string name="text_size">Taille du texte</string>
-    <string name="color_text">Texte</string>
-    <string name="color_headers">Dates</string>
-    <string name="color_background">Fond</string>
-    <string name="background_opacity">Opacité du fond</string>
-    <string name="color_ongoing">Événement en cours</string>
-    <string name="ongoing_opacity">Opacité de l\'événement en cours</string>
-    <string name="import_not_todoagenda">Ce fichier n\'est pas une sauvegarde de réglages de Todo Agenda</string>
-    <string name="import_done">Réglages de Todo Agenda importés — vérifie-les, puis Enregistrer</string>
-    <string name="import_done_missing">Importés. Introuvables sur ce téléphone : %1$s</string>
-    <string name="import_unreadable_reason">Impossible de lire ce fichier : %1$s</string>
-    <string name="symbols_help">Touche le symbole à côté d\'un agenda ou d\'une liste pour le choisir (★ ♥ ☐ ✈…, ou n\'importe quel caractère) ; ● sinon. Il prend la couleur de son agenda et remplace l\'emoji en tête de ses titres (🎂 des anniversaires…).</string>
-    <string name="symbols_with_bar">La couleur de chaque agenda est montrée par une barre. Pour des symboles à la place (★ ♥ ☐…), choisis « Symbole » dans Apparence.</string>
-    <string name="symbol_of">Symbole de %1$s</string>
-    <string name="symbol_other">Ou tape n\'importe quel caractère :</string>
-    <string name="symbol_other_hint">ex. ✻ ⚘ ou une lettre</string>
-    <string name="symbol_none">Pas de symbole</string>
+    <string name="end_of_list_message">« (fin de la liste) » en bas</string>
+    <string name="text_tone">Texte</string>
+    <string name="text_light">Clair</string>
+    <string name="text_dark">Sombre</string>
+    <string name="text_tone_help">Sur un fond transparent : choisis ce qui se lit le mieux sur ton fond d\'écran.</string>
+    <string name="background_help">Le fond et le texte suivent le mode clair ou sombre du téléphone.</string>
+    <string name="color_headers">Couleur des dates</string>
+    <string name="color_headers_help">Pour les dates et l\'événement en cours (en teinte douce).</string>
     <string name="color_mark">Couleur de l\'agenda montrée par</string>
-    <string name="mark_bar">Barre à gauche</string>
-    <string name="mark_symbol">Symbole (dans la couleur de l\'agenda)</string>
-    <string name="bar_width">Épaisseur de la barre</string>
-    <string name="dp_value">%1$d dp</string>
+    <string name="mark_bar">Une barre</string>
+    <string name="mark_symbol">Un symbole</string>
+    <string name="bar_width">Largeur de la barre</string>
+    <string name="text_size">Taille du texte</string>
+    <!-- Bibliothèques (À propos), chacune avec sa licence -->
+    <string-array name="about_libraries">
+        <item>AndroidX Annotation · Apache-2.0</item>
+        <item>Bibliothèque standard de Kotlin · Apache-2.0</item>
+        <item>Kit graphisme · MIT</item>
+        <item>Police Outfit · OFL-1.1</item>
+    </string-array>
     <plurals name="until_minutes">
-        <item quantity="one">dans %d min</item>
-        <item quantity="other">dans %d min</item>
+        <item quantity="one">dans %d min</item>
+        <item quantity="other">dans %d min</item>
     </plurals>
     <plurals name="until_hours">
-        <item quantity="one">dans %d h</item>
-        <item quantity="other">dans %d h</item>
+        <item quantity="one">dans %d h</item>
+        <item quantity="other">dans %d h</item>
     </plurals>
     <plurals name="until_days">
-        <item quantity="one">dans %d jour</item>
-        <item quantity="other">dans %d jours</item>
+        <item quantity="one">dans %d jour</item>
+        <item quantity="other">dans %d jours</item>
     </plurals>
     <plurals name="days_count">
-        <item quantity="one">%d jour</item>
-        <item quantity="other">%d jours</item>
+        <item quantity="one">%d jour</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <plurals name="calendars_count">
+        <item quantity="one">%d agenda</item>
+        <item quantity="other">%d agendas</item>
+    </plurals>
+    <plurals name="task_lists_count">
+        <item quantity="one">%d liste de tâches</item>
+        <item quantity="other">%d listes de tâches</item>
     </plurals>
 </resources>
