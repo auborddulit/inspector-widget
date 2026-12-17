@@ -643,27 +643,18 @@ class Kit(val context: Context) {
         height = dp(32f),
     )
 
-    /** Case à cocher du kit : carré arrondi plein d'accent avec une coche, ou contour gris. */
-    private fun checkBox(): Drawable {
-        val size = dp(20f)
-        val on = LayerDrawable(
-            arrayOf(
-                rounded(accentColor, 5f),
-                context.getDrawable(R.drawable.ic_coche)!!.mutate().apply { setTint(surAccent) },
-            ),
-        ).apply {
-            setLayerSize(0, size, size)
-            setLayerSize(1, dp(16f), dp(16f))
-            setLayerGravity(1, Gravity.CENTER)
-        }
-        val off = LayerDrawable(arrayOf(rounded(0, 5f).apply { setStroke(dp(2f), attenue) })).apply {
-            setLayerSize(0, size, size)
-        }
-        return StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_checked), on)
-            addState(intArrayOf(), off)
-        }
-    }
+    /**
+     * Case à cocher du kit : carré arrondi de 20 dp plein d'accent avec une coche (couleur du texte
+     * sur l'accent), ou contour gris. Dessinée à la main : Android ne peut pas en changer les couleurs.
+     */
+    private fun checkBox(): Drawable = KitCheck(
+        fill = accentColor,
+        tick = surAccent,
+        outline = attenue,
+        size = dp(20f),
+        radius = dp(5f).toFloat(),
+        stroke = dp(2f).toFloat(),
+    )
 
     private fun View.accessibilityHeading() {
         isAccessibilityHeading = true
@@ -837,6 +828,76 @@ private class ThumbDot(
 
     override fun getIntrinsicWidth() = width
     override fun getIntrinsicHeight() = height
+    override fun setAlpha(alpha: Int) {
+        paint.alpha = alpha
+    }
+
+    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {
+        paint.colorFilter = colorFilter
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+}
+
+/** La case à cocher du kit (voir [Kit.checkBox]). Elle ne prend aucune teinte du thème du téléphone. */
+private class KitCheck(
+    private val fill: Int,
+    private val tick: Int,
+    private val outline: Int,
+    private val size: Int,
+    private val radius: Float,
+    private val stroke: Float,
+) : Drawable() {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val path = android.graphics.Path()
+    private val box = android.graphics.RectF()
+    private var checked = false
+
+    override fun draw(canvas: Canvas) {
+        val b = bounds
+        // La case est centrée verticalement, contre le bord de début.
+        val top = b.top + (b.height() - size) / 2f
+        box.set(b.left.toFloat(), top, b.left + size.toFloat(), top + size)
+        if (checked) {
+            paint.style = Paint.Style.FILL
+            paint.color = fill
+            canvas.drawRoundRect(box, radius, radius, paint)
+            // Coche dessinée sur une grille de 24, comme l'icône du kit (M5 12.5 l4.5 4.5 L19 7.5).
+            val u = size / 24f
+            val x = box.left
+            val y = box.top
+            path.reset()
+            path.moveTo(x + 6f * u, y + 12.3f * u)
+            path.lineTo(x + 10f * u, y + 16.3f * u)
+            path.lineTo(x + 18f * u, y + 8f * u)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2.4f * u
+            paint.strokeCap = Paint.Cap.ROUND
+            paint.strokeJoin = Paint.Join.ROUND
+            paint.color = tick
+            canvas.drawPath(path, paint)
+        } else {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = stroke
+            paint.color = outline
+            box.inset(stroke / 2, stroke / 2)
+            canvas.drawRoundRect(box, radius, radius, paint)
+        }
+    }
+
+    override fun isStateful() = true
+
+    override fun onStateChange(state: IntArray): Boolean {
+        val now = state.contains(android.R.attr.state_checked)
+        if (now == checked) return false
+        checked = now
+        invalidateSelf()
+        return true
+    }
+
+    override fun getIntrinsicWidth() = size
+    override fun getIntrinsicHeight() = size
     override fun setAlpha(alpha: Int) {
         paint.alpha = alpha
     }
