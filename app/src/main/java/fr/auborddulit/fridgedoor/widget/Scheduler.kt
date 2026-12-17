@@ -12,14 +12,14 @@ import android.content.Intent
 import android.net.Uri
 import android.os.SystemClock
 import android.provider.CalendarContract
-import fr.auborddulit.fridgedoor.data.ConfigStore
+import fr.auborddulit.fridgedoor.data.AppPrefs
 import fr.auborddulit.fridgedoor.sources.AgendulaSource
 import java.time.LocalDate
 import java.time.ZoneId
 
 /**
  * Quand rafraîchir les widgets :
- * - toutes les N minutes (le plus petit réglage des widgets), sans réveiller le téléphone ;
+ * - toutes les N minutes (réglage de l'appli, commun aux widgets), sans réveiller le téléphone ;
  * - juste après minuit, pour passer au jour suivant ;
  * - dès qu'un agenda ou une tâche change ([ChangeJob]).
  */
@@ -33,7 +33,7 @@ object Scheduler {
             cancel(context)
             return
         }
-        val minutes = ids.toList().mapNotNull { ConfigStore.load(context, it)?.refreshMinutes }.minOrNull() ?: 10
+        val minutes = AppPrefs.refreshMinutes(context)
         val interval = minutes * 60_000L
         val am = context.getSystemService(AlarmManager::class.java)
         am.setInexactRepeating(

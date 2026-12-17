@@ -1,5 +1,6 @@
 package fr.auborddulit.fridgedoor.settings
 
+import fr.auborddulit.fridgedoor.data.Look
 import fr.auborddulit.fridgedoor.data.WidgetConfig
 import fr.auborddulit.fridgedoor.format.DatePattern
 import org.json.JSONException
@@ -17,7 +18,11 @@ object TodoAgendaImport {
     private const val CALENDAR = 1
     private const val TASKS_ORG = 4
 
-    class Result(val config: WidgetConfig, val missing: List<String>)
+    /**
+     * [refreshMinutes] : la fréquence d'actualisation de la sauvegarde (réglage de l'appli,
+     * commun à tous les widgets), ou null si elle n'y est pas.
+     */
+    class Result(val config: WidgetConfig, val missing: List<String>, val refreshMinutes: Int?)
 
     class NotTodoAgenda : IllegalArgumentException("not a Todo Agenda backup")
 
@@ -53,7 +58,6 @@ object TodoAgendaImport {
             calendars = if (sources != null) cal else base.calendars,
             taskLists = if (sources != null) lists else base.taskLists,
             days = s.optInt("eventRange", base.days).let { if (it <= 0) 1 else it }.coerceAtMost(3650),
-            refreshMinutes = s.optInt("refreshPeriodMinutes", base.refreshMinutes).coerceIn(1, 1440),
             showHeaders = showHeaders,
             headerPattern = custom ?: DatePattern.DEFAULT,
             headerUppercase = custom == null,
@@ -66,12 +70,21 @@ object TodoAgendaImport {
             hideEnded = s.optString("eventsEnded", "NONE") == "NONE",
             undatedTasks = s.optString("taskWithoutDates", "end_of_today") != "hidden",
             textScale = ((s.optString("textSizeScale", "").toDoubleOrNull() ?: (base.textScale / 100.0)) * 100).toInt().coerceIn(30, 300),
-            textColor = s.optInt("eventTextColorFuture", base.textColor),
-            headerColor = s.optInt("dayHeaderTextColorFuture", base.headerColor),
-            backgroundColor = s.optInt("backgroundColor", base.backgroundColor),
-            ongoingColor = s.optInt("ongoingEventsBackgroundColor", base.ongoingColor),
         )
-        return Result(config, missing)
+        // Les couleurs libres de Todo Agenda sont converties comme celles des anciens widgets :
+        // fond selon son opacité, texte clair ou sombre, couleur des dates gardée en « Perso ».
+        val colors = listOf("eventTextColorFuture", "dayHeaderTextColorFuture", "backgroundColor")
+        val look = if (colors.any { s.has(it) }) {
+            Look.fromLegacy(
+                textColor = s.optInt("eventTextColorFuture", Look.ANCIEN_TEXTE),
+                headerColor = s.optInt("dayHeaderTextColorFuture", Look.ANCIENNES_DATES),
+                backgroundColor = s.optInt("backgroundColor", Look.ANCIEN_FOND),
+            )
+        } else {
+            null
+        }
+        val refresh = if (s.has("refreshPeriodMinutes")) s.optInt("refreshPeriodMinutes").coerceIn(1, 1440) else null
+        return Result(look?.let { config.withLook(it) } ?: config, missing, refresh)
     }
 
     /** Même identifiant et même nom ; sinon même nom et même compte ; sinon même nom s'il est unique. */
