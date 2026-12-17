@@ -303,6 +303,7 @@ class Kit(val context: Context) {
             // Nos dessins ont déjà leurs couleurs : pas de teinte du thème du téléphone par-dessus.
             trackTintList = null
             thumbTintList = null
+            switchMinWidth = dp(52f)
             isChecked = checked
             setOnCheckedChangeListener { _, on -> onChange(on) }
         }
@@ -611,6 +612,13 @@ class Kit(val context: Context) {
         }
     }
 
+    /*
+     * L'interrupteur d'Android calcule sa largeur à partir du bouton, pas du rail :
+     * largeur = 2 × largeur du bouton + marges intérieures du rail. Avec un bouton de 20 dp
+     * et des marges de 6 dp, le rail fait bien 52 dp, et le centre du bouton tombe à 16 dp
+     * de chaque bout (comme le rond de 32 dp de haut du rail).
+     */
+
     /** Rail de l'interrupteur : 52 × 32 dp, plein d'accent quand il est activé, contour gris sinon. */
     private fun switchTrack() = StateListDrawable().apply {
         addState(intArrayOf(android.R.attr.state_checked), pill(accentColor, null))
@@ -622,24 +630,18 @@ class Kit(val context: Context) {
         setColor(fill)
         if (stroke != null) setStroke(dp(2f), stroke)
         setSize(dp(52f), dp(32f))
+        setPadding(dp(6f), 0, dp(6f), 0)
     }
 
-    /** Bouton de l'interrupteur : rond de 22 dp (activé, couleur du texte sur l'accent) ou de 16 dp (gris). */
-    private fun switchThumb(): Drawable {
-        fun thumb(color: Int, diameter: Float): Drawable {
-            val w = 26f
-            val h = 32f
-            val dot = oval(color)
-            val inset = InsetDrawable(dot, dp((w - diameter) / 2), dp((h - diameter) / 2), dp((w - diameter) / 2), dp((h - diameter) / 2))
-            return LayerDrawable(arrayOf(inset)).apply {
-                setLayerSize(0, dp(w), dp(h))
-            }
-        }
-        return StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_checked), thumb(surAccent, 22f))
-            addState(intArrayOf(), thumb(attenue, 16f))
-        }
-    }
+    /** Bouton de l'interrupteur : rond de 24 dp (activé, couleur du texte sur l'accent) ou de 16 dp (gris). */
+    private fun switchThumb(): Drawable = ThumbDot(
+        onColor = surAccent,
+        offColor = attenue,
+        onRadius = dp(12f).toFloat(),
+        offRadius = dp(8f).toFloat(),
+        width = dp(20f),
+        height = dp(32f),
+    )
 
     /** Case à cocher du kit : carré arrondi plein d'accent avec une coche, ou contour gris. */
     private fun checkBox(): Drawable {
@@ -800,4 +802,49 @@ class Banner(private val kit: Kit, root: FrameLayout) {
     fun hide() {
         view.visibility = View.GONE
     }
+}
+
+/**
+ * Le bouton rond de l'interrupteur, centré dans sa case : plus grand quand l'interrupteur est
+ * activé. Sans marges intérieures, pour que l'interrupteur garde la bonne largeur.
+ */
+private class ThumbDot(
+    private val onColor: Int,
+    private val offColor: Int,
+    private val onRadius: Float,
+    private val offRadius: Float,
+    private val width: Int,
+    private val height: Int,
+) : Drawable() {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var checked = false
+
+    override fun draw(canvas: Canvas) {
+        val b = bounds
+        paint.color = if (checked) onColor else offColor
+        canvas.drawCircle(b.exactCenterX(), b.exactCenterY(), if (checked) onRadius else offRadius, paint)
+    }
+
+    override fun isStateful() = true
+
+    override fun onStateChange(state: IntArray): Boolean {
+        val now = state.contains(android.R.attr.state_checked)
+        if (now == checked) return false
+        checked = now
+        invalidateSelf()
+        return true
+    }
+
+    override fun getIntrinsicWidth() = width
+    override fun getIntrinsicHeight() = height
+    override fun setAlpha(alpha: Int) {
+        paint.alpha = alpha
+    }
+
+    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {
+        paint.colorFilter = colorFilter
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }
