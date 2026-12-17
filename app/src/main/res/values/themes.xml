@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Écran de réglages : suit le mode clair / sombre du téléphone (version sombre dans values-night). -->
+<!-- Thème des écrans, aux couleurs du kit graphisme. Suit le mode clair / sombre, ou celui choisi dans
+     les réglages de l'appli (version sombre dans values-night).
+     La couleur d'accent est posée par-dessus (themes_accents.xml). -->
 <resources>
     <style name="Theme.FridgeDoor" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/kit_fond</item>
+        <item name="android:colorBackground">@color/kit_fond</item>
+        <item name="android:textColorPrimary">@color/kit_texte</item>
+        <item name="android:textColorSecondary">@color/kit_texte_secondaire</item>
+        <item name="android:colorAccent">@color/accent_systeme</item>
+        <item name="android:colorControlActivated">@color/accent_systeme</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>

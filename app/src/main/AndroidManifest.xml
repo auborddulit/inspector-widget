@@ -39,6 +39,14 @@
             </intent-filter>
         </activity>
 
+        <!-- Réglages de l'appli (roue ⚙) et « À propos » -->
+        <activity
+            android:name=".settings.AppSettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".settings.AboutActivity"
+            android:exported="false" />
+
         <!-- Réglages d'un widget (à l'ajout, et à nouveau avec le crayon du launcher) -->
         <activity
             android:name=".settings.ConfigActivity"

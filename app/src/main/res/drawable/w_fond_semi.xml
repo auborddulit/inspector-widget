@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond « Semi-transparent » du widget : la couleur des cartes du kit à 50 %. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/w_carte_semi" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

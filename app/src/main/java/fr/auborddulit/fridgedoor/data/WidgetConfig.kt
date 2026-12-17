@@ -8,7 +8,8 @@ import org.json.JSONObject
 
 /**
  * Réglages d'un widget. Les valeurs par défaut reprennent ta configuration de Todo Agenda :
- * fond transparent, texte blanc à 80 %, en-têtes « SATURDAY, FEBRUARY 6, 2027 », 90 jours.
+ * fond transparent, texte clair à 80 %, en-têtes « SATURDAY, FEBRUARY 6, 2027 », 90 jours.
+ * La fréquence d'actualisation est commune à tous les widgets : voir AppPrefs.
  */
 data class WidgetConfig(
     // ------------------------------------------------------------------ sources
@@ -17,7 +18,6 @@ data class WidgetConfig(
     /** Listes d'Agendula (leurs numéros ne sont pas ceux de Tasks.org). */
     val agendulaLists: Set<Long> = emptySet(),
     val days: Int = 90,
-    val refreshMinutes: Int = 10,
     // ------------------------------------------------------------------ dates en en-tête
     val showHeaders: Boolean = true,
     val headerPattern: String = DatePattern.DEFAULT,
@@ -36,10 +36,14 @@ data class WidgetConfig(
     // ------------------------------------------------------------------ apparence
     /** Taille du texte, en % de la taille normale. */
     val textScale: Int = 80,
-    val textColor: Int = 0xFFFFFFFF.toInt(),
-    val headerColor: Int = 0xFFCCCCCC.toInt(),
-    val backgroundColor: Int = 0x00000000,
-    val ongoingColor: Int = 0xF0000000.toInt(),
+    /** Fond : [Look.FOND_OPAQUE], [Look.FOND_SEMI] ou [Look.FOND_TRANSPARENT]. */
+    val background: String = Look.FOND_TRANSPARENT,
+    /** Sur fond transparent : texte [Look.TEXTE_CLAIR] ou [Look.TEXTE_SOMBRE] (sinon, couleurs du kit). */
+    val textTone: String = Look.TEXTE_CLAIR,
+    /** Couleur des dates et de l'événement en cours : [Look.COULEUR_SYSTEME], un de [Look.ACCENTS], ou [Look.COULEUR_PERSO]. */
+    val headerColor: String = Look.COULEUR_SYSTEME,
+    /** La couleur perso des dates (opaque), utilisée avec [Look.COULEUR_PERSO]. */
+    val headerCustom: Int = Look.ANCIENNES_DATES,
     // ------------------------------------------------------------------ couleur de l'agenda, symboles
     /** Couleur de l'agenda montrée par la barre ([MARK_BAR]) ou par le symbole ([MARK_SYMBOL]), pas les deux. */
     val colorMark: String = MARK_BAR,
@@ -51,6 +55,13 @@ data class WidgetConfig(
      */
     val symbols: Map<String, String> = emptyMap(),
 ) {
+    fun withLook(c: Look.Converted) = copy(
+        background = c.background,
+        textTone = c.textTone,
+        headerColor = c.headerColor,
+        headerCustom = c.headerCustom,
+    )
+
     /** Symbole d'une source, ou null. */
     fun symbolOf(source: String): String? = symbols[source]?.takeIf { it.isNotEmpty() }
 
@@ -63,12 +74,11 @@ data class WidgetConfig(
     )
 
     fun toJson(): JSONObject = JSONObject()
-        .put("version", 1)
+        .put("version", VERSION)
         .put("calendars", JSONArray(calendars.sorted()))
         .put("taskLists", JSONArray(taskLists.sorted()))
         .put("agendulaLists", JSONArray(agendulaLists.sorted()))
         .put("days", days)
-        .put("refreshMinutes", refreshMinutes)
         .put("showHeaders", showHeaders)
         .put("headerPattern", headerPattern)
         .put("headerUppercase", headerUppercase)
@@ -82,10 +92,10 @@ data class WidgetConfig(
         .put("hideEnded", hideEnded)
         .put("undatedTasks", undatedTasks)
         .put("textScale", textScale)
-        .put("textColor", textColor)
-        .put("headerColor", headerColor)
-        .put("backgroundColor", backgroundColor)
-        .put("ongoingColor", ongoingColor)
+        .put("background", background)
+        .put("textTone", textTone)
+        .put("headerAccent", headerColor)
+        .put("headerCustom", headerCustom)
         .put("colorMark", colorMark)
         .put("barWidth", barWidth)
         .put("symbols", JSONObject().apply { symbols.toSortedMap().forEach { (k, v) -> put(k, v) } })
@@ -95,8 +105,31 @@ data class WidgetConfig(
         const val MARK_SYMBOL = "symbol"
         const val DEFAULT_SYMBOL = "●"
 
-        /** Lecture tolérante : une valeur absente ou abîmée garde sa valeur par défaut. */
+        /** 2 : apparence du kit (fond, ton du texte, couleur des dates) ; 1 : couleurs libres. */
+        const val VERSION = 2
+
+        /** Réglages enregistrés avant le kit (couleurs libres) : à convertir. */
+        fun isLegacy(o: JSONObject): Boolean =
+            !o.has("background") && (o.has("textColor") || o.has("backgroundColor") || o.optInt("version", 0) == 1)
+
+        private const val OPAQUE = 0xFF000000.toInt()
+
+        /**
+         * Lecture tolérante : une valeur absente ou abîmée garde sa valeur par défaut.
+         * Des réglages d'avant le kit sont convertis (voir [Look.fromLegacy]).
+         */
         fun fromJson(o: JSONObject): WidgetConfig {
+            val config = read(o)
+            if (!isLegacy(o)) return config
+            val c = Look.fromLegacy(
+                textColor = o.optInt("textColor", Look.ANCIEN_TEXTE),
+                headerColor = o.optInt("headerColor", Look.ANCIENNES_DATES),
+                backgroundColor = o.optInt("backgroundColor", Look.ANCIEN_FOND),
+            )
+            return config.withLook(c)
+        }
+
+        private fun read(o: JSONObject): WidgetConfig {
             val d = WidgetConfig()
             fun ids(key: String, def: Set<Long>): Set<Long> {
                 val a = o.optJSONArray(key) ?: return def
@@ -107,7 +140,6 @@ data class WidgetConfig(
                 taskLists = ids("taskLists", d.taskLists),
                 agendulaLists = ids("agendulaLists", d.agendulaLists),
                 days = o.optInt("days", d.days).coerceIn(1, 3650),
-                refreshMinutes = o.optInt("refreshMinutes", d.refreshMinutes).coerceIn(1, 1440),
                 showHeaders = o.optBoolean("showHeaders", d.showHeaders),
                 headerPattern = o.optString("headerPattern", d.headerPattern).ifBlank { d.headerPattern },
                 headerUppercase = o.optBoolean("headerUppercase", d.headerUppercase),
@@ -121,10 +153,11 @@ data class WidgetConfig(
                 hideEnded = o.optBoolean("hideEnded", d.hideEnded),
                 undatedTasks = o.optBoolean("undatedTasks", d.undatedTasks),
                 textScale = o.optInt("textScale", d.textScale).coerceIn(30, 300),
-                textColor = o.optInt("textColor", d.textColor),
-                headerColor = o.optInt("headerColor", d.headerColor),
-                backgroundColor = o.optInt("backgroundColor", d.backgroundColor),
-                ongoingColor = o.optInt("ongoingColor", d.ongoingColor),
+                background = o.optString("background").takeIf { it in Look.FONDS } ?: d.background,
+                textTone = if (o.optString("textTone") == Look.TEXTE_SOMBRE) Look.TEXTE_SOMBRE else Look.TEXTE_CLAIR,
+                headerColor = o.optString("headerAccent")
+                    .takeIf { it == Look.COULEUR_SYSTEME || it == Look.COULEUR_PERSO || it in Look.ACCENTS } ?: d.headerColor,
+                headerCustom = (if (o.has("headerCustom")) o.optInt("headerCustom", d.headerCustom) else d.headerCustom) or OPAQUE,
                 // « dot » (v0.2) : la pastille est devenue le symbole par défaut, ●.
                 colorMark = when (o.optString("colorMark", d.colorMark)) {
                     MARK_SYMBOL, "dot" -> MARK_SYMBOL

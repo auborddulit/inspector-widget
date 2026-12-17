@@ -19,6 +19,7 @@ import fr.auborddulit.fridgedoor.agenda.Row
 import fr.auborddulit.fridgedoor.agenda.Sources
 import fr.auborddulit.fridgedoor.agenda.TimeUntil
 import fr.auborddulit.fridgedoor.agenda.Titles
+import fr.auborddulit.fridgedoor.core.dpi
 import fr.auborddulit.fridgedoor.core.inLanguage
 import fr.auborddulit.fridgedoor.core.localeOf
 import fr.auborddulit.fridgedoor.core.withAlpha
@@ -57,18 +58,45 @@ object Renderer {
     fun render(context: Context, widgetId: Int): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_agenda)
         val config = ConfigStore.load(context, widgetId)
-        val lc = context.inLanguage(config?.language.orEmpty())
         views.setEmptyView(R.id.list, R.id.empty)
         views.setOnClickPendingIntent(R.id.empty, configIntent(context, widgetId))
-
         if (config == null) {
-            return empty(views, lc.getString(R.string.empty_setup))
+            return empty(views, context.getString(R.string.empty_setup))
         }
-        views.setInt(R.id.root, "setBackgroundColor", config.backgroundColor)
-        if (config.calendars.isNotEmpty() && !CalendarSource.hasPermission(context)) {
-            return empty(views, lc.getString(R.string.empty_permission))
-        }
+        val colors = WidgetColors(context, config)
+        views.setInt(R.id.root, "setBackgroundResource", colors.background)
+        // Sur un fond (opaque ou semi-transparent), un peu de marge pour les coins arrondis.
+        val pad = if (colors.background != 0) context.dpi(10f) else 0
+        views.setViewPadding(R.id.root, pad, pad, pad, pad)
+        views.tint(R.id.empty, "setTextColor", colors.text)
 
+        return when (val c = content(context, config, colors)) {
+            is Content.Message -> empty(views, c.text)
+            is Content.Rows -> {
+                val builder = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(3)
+                c.rows.forEachIndexed { i, row -> builder.addItem(i.toLong(), row) }
+                views.setRemoteAdapter(R.id.list, builder.build())
+                views.setPendingIntentTemplate(R.id.list, OpenActivity.template(context, widgetId))
+                views
+            }
+        }
+    }
+
+    /** Ce que montre un widget : ses lignes, ou un message quand il n'y a rien à montrer. */
+    sealed interface Content {
+        class Message(val text: String) : Content
+        class Rows(val rows: List<RemoteViews>) : Content
+    }
+
+    /**
+     * Les lignes d'un widget avec ces réglages (au plus [limit]), à partir des vrais agendas
+     * et des vraies tâches. Sert au widget et à l'aperçu de ses réglages.
+     */
+    fun content(context: Context, config: WidgetConfig, colors: WidgetColors = WidgetColors(context, config), limit: Int = Int.MAX_VALUE): Content {
+        val lc = context.inLanguage(config.language)
+        if (config.calendars.isNotEmpty() && !CalendarSource.hasPermission(context)) {
+            return Content.Message(lc.getString(R.string.empty_permission))
+        }
         val zone = ZoneId.systemDefault()
         val now = ZonedDateTime.now(zone)
         val today = now.toLocalDate()
@@ -78,14 +106,9 @@ object Renderer {
             TasksOrgSource.tasks(context, config.taskLists, zone) +
             AgendulaSource.tasks(context, config.agendulaLists, zone)
         val rows = AgendaBuilder.build(items, now, config.agendaOptions())
-        if (rows.none { it is Row.Entry }) return empty(views, lc.getString(R.string.empty_nothing))
-
-        val style = Style(context, lc, config, now)
-        val builder = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(3)
-        rows.forEachIndexed { i, row -> builder.addItem(i.toLong(), style.row(row)) }
-        views.setRemoteAdapter(R.id.list, builder.build())
-        views.setPendingIntentTemplate(R.id.list, OpenActivity.template(context, widgetId))
-        return views
+        if (rows.none { it is Row.Entry }) return Content.Message(lc.getString(R.string.empty_nothing))
+        val style = Style(context, lc, config, colors, now)
+        return Content.Rows(rows.take(limit).map { style.row(it) })
     }
 
     private fun empty(views: RemoteViews, text: String): RemoteViews {
@@ -106,7 +129,13 @@ object Renderer {
     }
 
     /** Mise en forme des lignes ; [lc] : contexte dans la langue du widget. */
-    private class Style(context: Context, private val lc: Context, private val config: WidgetConfig, private val now: ZonedDateTime) {
+    private class Style(
+        context: Context,
+        private val lc: Context,
+        private val config: WidgetConfig,
+        private val colors: WidgetColors,
+        private val now: ZonedDateTime,
+    ) {
         private val pkg = context.packageName
         private val zone = now.zone
         private val today = now.toLocalDate()
@@ -114,14 +143,13 @@ object Renderer {
         private val words = lc.relativeWords()
         private val scale = config.textScale / 100f
         private val timeFormat = DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a", locale)
-        private val soft = withAlpha(config.textColor, (((config.textColor ushr 24) and 0xFF) * 0.75f).toInt())
 
         fun row(row: Row): RemoteViews = when (row) {
             is Row.Header -> header(row.date)
             is Row.Entry -> entry(row)
             Row.EndOfList -> RemoteViews(pkg, R.layout.row_end).apply {
                 setTextViewText(R.id.end, lc.getString(R.string.end_of_list))
-                setTextColor(R.id.end, soft)
+                tint(R.id.end, "setTextColor", colors.soft)
                 setTextViewTextSize(R.id.end, TypedValue.COMPLEX_UNIT_SP, END_SP * scale)
             }
         }
@@ -133,10 +161,10 @@ object Renderer {
                 DatePattern.format(DatePattern.DEFAULT, date, today, locale, words, config.headerUppercase)
             }
             setTextViewText(R.id.header, text)
-            setTextColor(R.id.header, config.headerColor)
+            tint(R.id.header, "setTextColor", colors.header)
             setTextViewTextSize(R.id.header, TypedValue.COMPLEX_UNIT_SP, HEADER_SP * scale)
             setViewVisibility(R.id.line, if (config.headerLine) View.VISIBLE else View.GONE)
-            setInt(R.id.line, "setBackgroundColor", withAlpha(config.headerColor, 0x80))
+            tint(R.id.line, "setBackgroundColor", colors.header)
             // Toucher une date : ce jour dans l'agenda.
             val dayStart = date.atStartOfDay(zone).toInstant().toEpochMilli()
             setOnClickFillInIntent(R.id.row, OpenActivity.fillIn(Uri.parse("content://com.android.calendar/time/$dayStart")))
@@ -148,7 +176,7 @@ object Renderer {
             val withSymbol = config.colorMark == WidgetConfig.MARK_SYMBOL
             // Le symbole choisi pour l'agenda remplace l'emoji écrit en tête du titre (🎂 des anniversaires…).
             setTextViewText(R.id.title, if (withSymbol && chosen != null) Titles.stripLeadingEmoji(item.title) else item.title)
-            setTextColor(R.id.title, config.textColor)
+            tint(R.id.title, "setTextColor", colors.text)
             setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale)
             setInt(R.id.title, "setMaxLines", if (config.multilineTitle) 5 else 1)
 
@@ -158,31 +186,32 @@ object Renderer {
             ).joinToString(" · ")
             setTextViewText(R.id.details, details)
             setViewVisibility(R.id.details, if (details.isEmpty()) View.GONE else View.VISIBLE)
-            setTextColor(R.id.details, soft)
+            tint(R.id.details, "setTextColor", colors.soft)
             setTextViewTextSize(R.id.details, TypedValue.COMPLEX_UNIT_SP, DETAILS_SP * scale)
 
             val until = if (config.showTimeUntil) untilText(e) else ""
             setTextViewText(R.id.until, until)
             setViewVisibility(R.id.until, if (until.isEmpty()) View.GONE else View.VISIBLE)
-            setTextColor(R.id.until, soft)
+            tint(R.id.until, "setTextColor", colors.soft)
             setTextViewTextSize(R.id.until, TypedValue.COMPLEX_UNIT_SP, UNTIL_SP * scale)
 
             markColor(item, if (withSymbol) chosen ?: WidgetConfig.DEFAULT_SYMBOL else null)
-            setInt(R.id.row, "setBackgroundColor", if (e.ongoing) config.ongoingColor else 0)
+            if (e.ongoing) tint(R.id.row, "setBackgroundColor", colors.ongoing) else setInt(R.id.row, "setBackgroundColor", 0)
             setOnClickFillInIntent(R.id.row, openItem(item))
         }
 
         /** Couleur de l'agenda : la barre, ou le symbole ([symbol] non nul) dans la couleur de l'agenda. */
         private fun RemoteViews.markColor(item: AgendaItem, symbol: String?) {
-            val color = if (item.color != 0) withAlpha(item.color, 0xFF) else withAlpha(config.textColor, 0x80)
+            // Les couleurs des agendas restent celles des agendas.
+            val color = if (item.color != 0) Tint.Fixed(withAlpha(item.color, 0xFF)) else colors.neutralMark
             setViewVisibility(R.id.bar, if (symbol == null) View.VISIBLE else View.GONE)
             setViewVisibility(R.id.symbol, if (symbol != null) View.VISIBLE else View.GONE)
             if (symbol == null) {
-                setInt(R.id.bar, "setBackgroundColor", color)
+                tint(R.id.bar, "setBackgroundColor", color)
                 setViewLayoutWidth(R.id.bar, config.barWidth.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
             } else {
                 setTextViewText(R.id.symbol, CharSymbols.display(symbol))
-                setTextColor(R.id.symbol, color)
+                tint(R.id.symbol, "setTextColor", color)
                 setTextViewTextSize(R.id.symbol, TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale)
             }
         }

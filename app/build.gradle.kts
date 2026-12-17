@@ -63,6 +63,8 @@ android {
 
 dependencies {
     implementation("androidx.annotation:annotation:1.9.1")
+    // Kit graphisme commun : couleurs @color/kit_…, textes @string/kit_…, police Outfit.
+    implementation(project(":kit-base"))
 
     testImplementation("junit:junit:4.13.2")
     // Vraie implémentation d'org.json pour les tests JVM (celle d'Android n'est qu'un bouchon)

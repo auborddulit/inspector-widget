@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond « Opaque » du widget : la couleur des cartes du kit, coins arrondis comme les widgets du système. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/kit_carte" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

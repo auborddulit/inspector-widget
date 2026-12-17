@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Le widget : une liste (dates et éléments), et un texte quand elle est vide. -->
+<!-- Le widget : une liste (dates et éléments), et un texte quand elle est vide.
+     Le fond (opaque, semi-transparent ou aucun) est posé par Renderer. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:clipToOutline="true">
 
     <ListView
         android:id="@+id/list"

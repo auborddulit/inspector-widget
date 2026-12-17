@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Texts in English (default language). Translations: values-<lang>/strings.xml, same keys. -->
+<!-- Texts in English (default language). Translations: values-<lang>/strings.xml, same keys.
+     Common texts (Settings, Theme, About…) come from the graphic kit: @string/kit_… -->
 <resources>
+    <!-- Nom et signature -->
     <string name="app_name" translatable="false">The Fridge Door</string>
+    <string name="app_name_strong" translatable="false">Door</string>
+    <string name="signature">The fridge never forgets.</string>
     <string name="widget_description">Your upcoming events and tasks, day by day</string>
+    <!-- Widget -->
     <string name="today">Today</string>
     <string name="tomorrow">Tomorrow</string>
     <string name="yesterday">Yesterday</string>
@@ -10,77 +15,113 @@
     <string name="day_x_of_y">Day %1$d/%2$d</string>
     <string name="overdue">Overdue</string>
     <string name="empty_setup">Tap to set up this widget</string>
-    <string name="empty_permission">Calendar access needed — tap to allow</string>
+    <string name="empty_permission">Calendar access needed. Tap to allow it.</string>
     <string name="empty_nothing">Nothing coming up</string>
-    <string name="no_app_to_open">No app to open this</string>
-    <string name="main_help">Add the widget from your home screen: long press on an empty spot, Widgets, then The Fridge Door. Its settings open when you add it; you can open them again from here, or by tapping the edit button of your launcher.</string>
-    <string name="main_no_widget">No widget on the home screen yet.</string>
-    <string name="main_configure">Settings of widget %1$d</string>
-    <string name="config_subtitle">Widget settings. Nothing is saved until you tap Save.</string>
-    <string name="action_cancel">Cancel</string>
+    <string name="no_app_to_open">No app can open this.</string>
+    <!-- Accueil -->
+    <string name="main_widgets">My widgets</string>
+    <string name="main_no_widget">No widget yet.</string>
+    <string name="main_how_to_add">To add one: long press on an empty spot of your home screen, then Widgets › The Fridge Door.</string>
+    <string name="main_settings_where">Its settings open as soon as you add it. You will find them here again, or by long pressing the widget, then the pencil.</string>
+    <string name="widget_n">Widget %1$d</string>
+    <string name="main_not_set_up">Not set up yet</string>
+    <string name="main_no_source">No source chosen</string>
+    <string name="main_background">%1$s background</string>
+    <string name="main_tap_widget">Tap a widget to change its settings.</string>
+    <string name="main_add_another">To add another one: long press on an empty spot of your home screen, then Widgets › The Fridge Door.</string>
+    <string name="main_what_it_does">The widget shows your upcoming events and tasks, day by day. It reads the phone\'s calendars, and the tasks of Tasks.org and Agendula.</string>
+    <!-- Réglages de l'appli -->
+    <string name="settings_widgets">Widgets</string>
+    <string name="refresh_every">Refresh every</string>
+    <string name="refresh_help">For all widgets. They also update as soon as a calendar changes, and right after midnight.</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="app_language_help">For the app. The widget\'s language (dates, “Today”…) is set in each widget.</string>
+    <string name="settings_footer" translatable="false">%1$s %2$s · GPL-3.0</string>
+    <!-- À propos -->
+    <string name="about_whats_new_help">The versions published on GitHub</string>
+    <string name="about_nothing_sent_detail">It reads your calendars and your tasks (Tasks.org, Agendula) on the phone, to show them. It never sends them.</string>
+    <string name="about_license_name" translatable="false">GPL-3.0</string>
+    <string name="about_source_host" translatable="false">GitHub</string>
+    <string name="about_author_name" translatable="false">auborddulit</string>
+    <string name="about_libraries_description">Libraries: %1$d. Tap to show them.</string>
+    <string name="about_credit">Replaces Todo Agenda, by yvolk (andstatus), whose settings it imports.</string>
+    <!-- Réglages d'un widget -->
+    <string name="preview_caption">%1$s · with your real calendars</string>
+    <string name="config_applied_now">Each setting applies right away.</string>
     <string name="action_save">Save</string>
     <string name="action_ok">OK</string>
-    <string name="setting_value">%1$s: %2$s</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
     <string name="percent">%1$d%%</string>
     <string name="minutes_short">%1$d min</string>
+    <string name="dp_value">%1$d dp</string>
+    <string name="two_parts" translatable="false">%1$s %2$s</string>
+    <string name="dot_join" translatable="false">%1$s · %2$s</string>
     <string name="section_sources">Sources</string>
     <string name="calendar_permission_needed">The widget needs access to your calendars to show your events.</string>
     <string name="allow_calendar">Allow calendar access</string>
-    <string name="import_todoagenda">Import Todo Agenda settings…</string>
-    <string name="calendars">Calendars</string>
     <string name="no_calendars">No calendars on this phone.</string>
-    <string name="tasks">Tasks (Tasks.org)</string>
+    <string name="tasks">Tasks · Tasks.org</string>
     <string name="tasks_not_installed">Tasks.org is not installed.</string>
     <string name="allow_tasks">Allow Tasks.org access</string>
     <string name="no_task_lists">No task lists in Tasks.org.</string>
-    <string name="agendula">Tasks (Agendula)</string>
+    <string name="agendula">Tasks · Agendula</string>
     <string name="agendula_not_installed">Agendula is not installed.</string>
     <string name="allow_agendula">Allow Agendula access</string>
     <string name="no_agendula_lists">No task lists in Agendula. If Agendula keeps its tasks in Tasks.org, choose them above.</string>
-    <string name="undated_tasks">Show tasks without a date (at the top)</string>
-    <string name="section_period">Period</string>
-    <string name="days_shown">Days shown</string>
-    <string name="refresh_every">Refresh every</string>
-    <string name="section_headers">Date headers</string>
-    <string name="show_headers">Show dates</string>
-    <string name="header_format">Date format</string>
-    <string name="header_format_help">Letters: EEEE weekday, EEE short weekday, d day, MMMM month, MMM short month, yyyy year, \'text\' as is. Ours: BBB = Today / Tomorrow / Yesterday, b = days from today.</string>
-    <string name="examples">Examples…</string>
-    <string name="format_invalid">Invalid format: %1$s</string>
-    <string name="uppercase">Capital letters</string>
-    <string name="header_line">Line under the date</string>
-    <string name="widget_language">Widget language (dates, Today, in 2 days…)</string>
-    <string name="language_phone">Phone language</string>
-    <string name="section_entries">Events and tasks</string>
-    <string name="show_end_time">End time</string>
-    <string name="show_location">Location</string>
-    <string name="show_time_until">Time until (in 2 days, in 3 h)</string>
-    <string name="multiline_title">Titles on several lines</string>
-    <string name="hide_ended">Hide events that are over</string>
-    <string name="end_of_list_message">“(end of list)” at the bottom</string>
-    <string name="section_appearance">Appearance</string>
-    <string name="text_size">Text size</string>
-    <string name="color_text">Text</string>
-    <string name="color_headers">Dates</string>
-    <string name="color_background">Background</string>
-    <string name="background_opacity">Background opacity</string>
-    <string name="color_ongoing">Ongoing event</string>
-    <string name="ongoing_opacity">Ongoing event opacity</string>
-    <string name="import_not_todoagenda">This file is not a Todo Agenda settings backup</string>
-    <string name="import_done">Todo Agenda settings imported — check them, then Save</string>
-    <string name="import_done_missing">Imported. Not found on this phone: %1$s</string>
-    <string name="import_unreadable_reason">Can\'t read this file: %1$s</string>
+    <string name="undated_tasks">Tasks without a date</string>
+    <string name="undated_tasks_help">At the very top, above today\'s date</string>
+    <string name="import_todoagenda">Import Todo Agenda settings</string>
+    <string name="import_not_todoagenda">This file is not a Todo Agenda settings backup. Choose the .json file saved by Todo Agenda.</string>
+    <string name="import_done">Todo Agenda settings imported.</string>
+    <string name="import_done_missing">Settings imported. Not found on this phone: %1$s</string>
+    <string name="import_unreadable">This file can\'t be read. Copy it onto the phone, then try again.</string>
     <string name="symbols_help">Tap the symbol next to a calendar or a list to choose it (★ ♥ ☐ ✈…, or any character); ● if none. It takes the color of its calendar and replaces the emoji at the start of its titles (🎂 of birthdays…).</string>
-    <string name="symbols_with_bar">Each calendar\'s color is shown by a bar. To use symbols instead (★ ♥ ☐…), choose “Symbol” in Appearance.</string>
     <string name="symbol_of">Symbol for %1$s</string>
     <string name="symbol_other">Or type any character:</string>
     <string name="symbol_other_hint">e.g. ✻ ⚘ or a letter</string>
     <string name="symbol_none">No symbol</string>
+    <string name="section_period">Period</string>
+    <string name="days_shown">Days shown</string>
+    <string name="section_headers">Date headers</string>
+    <string name="show_headers">Show dates</string>
+    <string name="header_format">Format</string>
+    <string name="header_format_help">Letters: EEEE weekday, EEE short weekday, d day, MMMM month, MMM short month, yyyy year, \'text\' as is. Ours: BBB = Today / Tomorrow / Yesterday, b = days from today.</string>
+    <string name="format_preview">Preview: %1$s</string>
+    <string name="examples">Format examples</string>
+    <string name="format_invalid">Invalid format: %1$s</string>
+    <string name="uppercase">Capital letters</string>
+    <string name="header_line">Line under the date</string>
+    <string name="widget_language">Widget language</string>
+    <string name="widget_language_help">For the dates, “Today”, “in 2 days”…</string>
+    <string name="language_phone">Phone</string>
+    <string name="section_entries">Events and tasks</string>
+    <string name="show_end_time">End time</string>
+    <string name="show_location">Location</string>
+    <string name="show_time_until">Time until (“in 2 days”)</string>
+    <string name="multiline_title">Titles on several lines</string>
+    <string name="hide_ended">Hide events that are over</string>
+    <string name="end_of_list_message">“(end of list)” at the bottom</string>
+    <string name="text_tone">Text</string>
+    <string name="text_light">Light</string>
+    <string name="text_dark">Dark</string>
+    <string name="text_tone_help">On a transparent background: choose what reads best on your wallpaper.</string>
+    <string name="background_help">The background and the text follow your phone\'s light or dark mode.</string>
+    <string name="color_headers">Date color</string>
+    <string name="color_headers_help">For the dates and the ongoing event (as a soft tint).</string>
     <string name="color_mark">Calendar color shown by</string>
-    <string name="mark_bar">Bar on the left</string>
-    <string name="mark_symbol">Symbol (in the calendar\'s color)</string>
+    <string name="mark_bar">A bar</string>
+    <string name="mark_symbol">A symbol</string>
     <string name="bar_width">Bar width</string>
-    <string name="dp_value">%1$d dp</string>
+    <string name="text_size">Text size</string>
+    <!-- Bibliothèques (À propos), chacune avec sa licence -->
+    <string-array name="about_libraries">
+        <item>AndroidX Annotation · Apache-2.0</item>
+        <item>Kotlin standard library · Apache-2.0</item>
+        <item>Kit graphisme · MIT</item>
+        <item>Outfit font · OFL-1.1</item>
+    </string-array>
     <plurals name="until_minutes">
         <item quantity="one">in %d min</item>
         <item quantity="other">in %d min</item>
@@ -96,5 +137,13 @@
     <plurals name="days_count">
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="calendars_count">
+        <item quantity="one">%d calendar</item>
+        <item quantity="other">%d calendars</item>
+    </plurals>
+    <plurals name="task_lists_count">
+        <item quantity="one">%d task list</item>
+        <item quantity="other">%d task lists</item>
     </plurals>
 </resources>
