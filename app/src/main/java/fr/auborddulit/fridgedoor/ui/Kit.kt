@@ -709,7 +709,8 @@ private class Swatch(
     override fun onDraw(canvas: Canvas) {
         val cx = width / 2f
         val cy = height / 2f
-        val r = kit.dp(16f).toFloat()
+        // 32 dp de diamètre, moins sur un écran étroit, pour que l'anneau du choix tienne dans la case.
+        val r = minOf(kit.dp(16f).toFloat(), minOf(width, height) / 2f - kit.dp(6f))
         if (fill != null) {
             paint.style = Paint.Style.FILL
             paint.color = fill
