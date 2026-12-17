@@ -1,5 +1,7 @@
 # The Fridge Door
 
+*Le frigo n'oublie rien.* · *The fridge never forgets.*
+
 <img src="docs/icon.png" alt="" width="96" align="right">
 
 Un widget d'agenda Android, simple : **tes événements et tes tâches à venir, jour par jour**,
@@ -21,12 +23,35 @@ gardés, et ceux de Todo Agenda **s'importent** directement.
 | **Toucher** | un événement l'ouvre dans l'agenda, une tâche dans Tasks.org ou Agendula, une date ouvre ce jour dans l'agenda |
 | **Mise à jour** | dès qu'un agenda change, toutes les N minutes, et juste après minuit |
 
-## Réglages (par widget)
+## Réglages
 
-Sources, nombre de jours, fréquence de mise à jour ; dates en en-tête (format, majuscules, trait,
-langue du widget) ; heure de fin, lieu, délai, titres sur plusieurs lignes, événements terminés,
-« (end of list) » ; taille du texte et couleurs (texte, dates, fond et son opacité, événement en cours) ;
-couleur de l'agenda montrée par une barre (et son épaisseur) ou par un symbole.
+L'appli suit le [kit graphisme commun](https://github.com/auborddulit/kit-graphisme-app) des apps
+d'auborddulit : mêmes couleurs, même police pour le nom (Outfit), mêmes écrans. Chaque réglage
+s'applique tout de suite. Les [maquettes validées](docs/maquettes) montrent chaque écran, en clair et en sombre.
+
+**Réglages de l'appli** (roue ⚙ de l'accueil) : fréquence d'actualisation, commune à tous les widgets ;
+thème (Système · Clair · Sombre) et couleur d'accent (Système ou un des 6 accents du kit) ;
+langue de l'appli (Android 13 et plus) ; « À propos ».
+
+**Réglages d'un widget** (en le posant, depuis l'accueil, ou avec le crayon du launcher), avec un aperçu
+en direct en haut : sources ; nombre de jours ; dates en en-tête (format, majuscules, trait, langue du
+widget) ; heure de fin, lieu, délai, titres sur plusieurs lignes, événements terminés, « (end of list) » ;
+apparence :
+
+- **fond** opaque, semi-transparent ou transparent (la couleur des cartes du kit, pleine ou à 50 %) ;
+  sur un fond, le texte prend les couleurs du kit et suit le mode clair ou sombre du téléphone ;
+- **texte** clair ou sombre, sur fond transparent : ce qui se lit le mieux sur ton fond d'écran ;
+- **couleur des dates** : Système (la couleur du fond d'écran), un des 6 accents, ou Perso ;
+  l'événement en cours prend cette couleur en teinte douce ;
+- couleur de l'agenda montrée par une barre (et sa largeur) ou par un symbole ; taille du texte.
+
+Les couleurs des événements restent celles de leurs agendas. En bas, un seul bouton :
+« Ajouter le widget » pour un nouveau widget, « Enregistrer » pour un widget déjà posé.
+
+Les widgets posés avant le kit sont convertis une fois, sans changer d'un coup : fond opaque s'il
+l'était à 90 % ou plus, semi-transparent de 40 à 89 %, transparent en dessous ; texte clair s'il était
+clair ; les dates gardent leur couleur (en Perso, gris compris). La fréquence d'actualisation prend la
+plus petite des widgets.
 
 ### Symboles
 
@@ -40,7 +65,8 @@ en emoji couleur, et remplace l'emoji écrit en tête des titres de son agenda :
 
 1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `TheFridgeDoor.apk`.
 2. Appui long sur l'accueil › Widgets › The Fridge Door. Les réglages s'ouvrent : autoriser l'accès
-   aux agendas (et à Tasks.org ou Agendula), importer les réglages de Todo Agenda si besoin, puis « Save ».
+   aux agendas (et à Tasks.org ou Agendula), importer les réglages de Todo Agenda si besoin, puis
+   « Ajouter le widget ».
 
 Chaque push sur `main` lance les tests, compile l'APK (GitHub Actions), publie une version
 numérotée (`vX.Y.N`, préfixe dans `gradle.properties`) et met à jour `latest`.
@@ -51,27 +77,41 @@ Secrets GitHub Actions : `KEYSTORE_BASE64` (le `.jks` en base64) et `KEYSTORE_PA
 `KEY_ALIAS` est facultatif (sans lui, la première clé du fichier). Sans ces secrets, l'APK est
 signé avec une clé de debug et rien n'est publié.
 
+## Vie privée
+
+Rien ne sort du téléphone : l'appli n'a pas accès à Internet (pas de permission `INTERNET`, vérifié
+par un test). Elle lit tes agendas et tes tâches (Tasks.org, Agendula) sur le téléphone, pour les afficher.
+
 ## Organisation du code
 
 ```
 app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ format/    DatePattern : format libre des dates ; CharSymbols : symboles (testés)
 ├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; Occurrences, TimeUntil, Titles (testés)
-├─ data/      WidgetConfig (réglages d'un widget, JSON, testé), ConfigStore
+├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs
 ├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula)
-├─ widget/    AgendaWidget, Renderer (mise en forme), Scheduler (mises à jour), OpenActivity (relais)
-├─ settings/  ConfigActivity (réglages), TodoAgendaImport (testé), ColorPickerDialog, SymbolPickerDialog
-└─ MainActivity
+├─ widget/    AgendaWidget, Renderer (mise en forme), WidgetColors (couleurs du kit), Scheduler (mises à jour), OpenActivity (relais)
+├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, AboutActivity, TodoAgendaImport (testé),
+│             ColorPickerDialog, SymbolPickerDialog
+├─ ui/        Kit : les éléments du kit graphisme dessinés avec les vues d'Android (sans Material ni AppCompat)
+├─ core/      Palette (accents du kit), Util
+└─ MainActivity (accueil)
 ```
+
+Le kit graphisme est un sous-module Git (`kit-graphisme-app/`, module `kit-base` : couleurs, textes
+communs, police Outfit). Après un clonage : `git submodule update --init`. L'icône au trait est dans
+`branding/arcticons/the_fridge_door.svg`.
 
 Les tests JVM (`app/src/test`) couvrent le format des dates, le rangement de l'agenda (journées
 entières, plusieurs jours, fuseaux, tâches), les réglages, l'import d'une vraie sauvegarde de Todo
-Agenda (anonymisée) et les traductions.
+Agenda (anonymisée), la conversion des anciens réglages, les traductions, la typographie française
+et l'absence d'accès à Internet.
 
 ## Langues / Translations
 
-The Fridge Door est en **anglais** (langue par défaut) et en **français**. Le widget a sa propre
-langue (réglage « Widget language ») : par défaut l'anglais, même sur un téléphone en français.
+The Fridge Door est en **anglais** (langue par défaut) et en **français**. L'appli suit la langue du
+téléphone ou celle choisie dans ses réglages ; le widget a sa propre langue (réglage « Langue du
+widget ») : par défaut l'anglais, même sur un téléphone en français.
 
 ### Translating The Fridge Door
 
@@ -80,10 +120,14 @@ All texts live in `app/src/main/res/values/strings.xml` (English, the reference)
 
 1. Copy `values/strings.xml` to `values-<lang>/strings.xml` and translate every text (not `app_name`).
 2. Keep the placeholders (`%1$s`, `%1$d`, `%d`, `%%`) and escape apostrophes (`\'`).
-3. Add the language to `app/src/main/res/xml/locales_config.xml`, and to the widget languages in
-   `settings/ConfigActivity.kt` (`languages`).
+3. Add the language to `app/src/main/res/xml/locales_config.xml`, and to the language choices in
+   `settings/ConfigActivity.kt` and `settings/AppSettingsActivity.kt` (`languages`). Common texts
+   (Settings, Theme, About…) come from the graphic kit (`kit-graphisme-app`).
 4. Open a pull request: `TranslationsTest` checks that every text exists with the same placeholders.
 
 ## Licence
 
 GPL-3.0, voir [LICENSE](LICENSE). Inspiré de Todo Agenda (Apache-2.0), sans en reprendre le code.
+
+Bibliothèques : AndroidX Annotation (Apache-2.0), bibliothèque standard de Kotlin (Apache-2.0),
+[kit graphisme](https://github.com/auborddulit/kit-graphisme-app) (MIT), police Outfit (OFL-1.1).
