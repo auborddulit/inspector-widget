@@ -39,6 +39,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /** Mots relatifs dans la langue d'un contexte (voir [inLanguage]). */
 fun Context.relativeWords() = RelativeWords(
@@ -52,8 +53,12 @@ object Renderer {
     // Tailles de base (sp), multipliées par le réglage « taille du texte ».
     private const val HEADER_SP = 15f
     private const val TITLE_SP = 20f
+
     private const val DETAILS_SP = 16f
     private const val UNTIL_SP = 15f
+
+    /** Largeur de la colonne des symboles, en tailles de titre : celle d'un emoji, un peu plus. */
+    private const val SYMBOL_EM = 1.3f
     private const val END_SP = 16f
 
     fun render(context: Context, widgetId: Int): RemoteViews {
@@ -144,6 +149,7 @@ object Renderer {
         private val locale: Locale = localeOf(config.language)
         private val words = lc.relativeWords()
         private val scale = config.textScale / 100f
+        private val metrics = context.resources.displayMetrics
         private val timeFormat = DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a", locale)
 
         fun row(row: Row): RemoteViews = when (row) {
@@ -215,6 +221,10 @@ object Renderer {
                 setTextViewText(R.id.symbol, CharSymbols.display(symbol))
                 tint(R.id.symbol, "setTextColor", color)
                 setTextViewTextSize(R.id.symbol, TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale)
+                // Une colonne de même largeur pour tous les symboles (● est plus étroit que ★ ou 🎂) :
+                // les titres commencent tous au même endroit. Un symbole plus long l'élargit, sans être coupé.
+                val column = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale * SYMBOL_EM, metrics)
+                setInt(R.id.symbol, "setMinWidth", column.roundToInt())
             }
         }
 
