@@ -8,7 +8,7 @@ Un widget d'agenda Android, simple : **tes événements et tes tâches à venir,
 comme la page aimantée sur la porte du frigo.
 
 Il remplace [Todo Agenda](https://github.com/andstatus/todoagenda) pour un usage précis :
-quelques agendas (synchronisés par DAVx5, par exemple), des listes de tâches Tasks.org ou Agendula,
+quelques agendas (synchronisés par DAVx5, par exemple), des listes de tâches Tasks.org, Agendula ou Task Norris,
 une liste qui défile. Le code est réécrit à neuf, bien plus petit ; seuls les réglages utiles sont
 gardés, et ceux de Todo Agenda **s'importent** directement.
 
@@ -16,11 +16,11 @@ gardés, et ceux de Todo Agenda **s'importent** directement.
 
 | | |
 |---|---|
-| **Sources** | agendas du téléphone (anniversaires compris, s'ils sont dans un agenda) ; listes de tâches de Tasks.org et d'[Agendula](https://codeberg.org/jlmakiola/agendula) |
+| **Sources** | agendas du téléphone (anniversaires compris, s'ils sont dans un agenda) ; listes de tâches de Tasks.org, d'[Agendula](https://codeberg.org/jlmakiola/agendula) et de [Task Norris](https://github.com/auborddulit/task-norris) (en synchro intégrée ; s'il passe par Agendula, ses listes se choisissent dans Agendula) |
 | **Liste** | dates en en-tête (« SATURDAY, FEBRUARY 6, 2027 », format libre), journées entières d'abord, puis par heure |
 | **Éléments** | couleur de l'agenda par une barre ou par un symbole (un caractère choisi par agenda ou liste), titre, heure de début et de fin, lieu, « in 2 days », « Day 2/3 » sur plusieurs jours |
-| **Tâches** | à leur échéance ; en retard : aujourd'hui ; sans date : tout en haut, au-dessus de la date du jour ; une tâche répétée d'Agendula à chacune de ses occurrences, à partir d'aujourd'hui |
-| **Toucher** | un événement l'ouvre dans l'agenda, une tâche dans Tasks.org ou Agendula, une date ouvre ce jour dans l'agenda |
+| **Tâches** | à leur échéance ; en retard : aujourd'hui ; sans date : tout en haut, au-dessus de la date du jour ; une tâche répétée d'Agendula à chacune de ses occurrences, à partir d'aujourd'hui ; les éléments de Task Norris n'ont pas de date : ils vont tout en haut |
+| **Toucher** | un événement l'ouvre dans l'agenda, une tâche dans Tasks.org ou Agendula, un élément de Task Norris ouvre sa liste, une date ouvre ce jour dans l'agenda |
 | **Mise à jour** | dès qu'un agenda change, toutes les N minutes, et juste après minuit |
 
 ## Réglages
@@ -65,7 +65,7 @@ en emoji couleur, et remplace l'emoji écrit en tête des titres de son agenda :
 
 1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `TheFridgeDoor.apk`.
 2. Appui long sur l'accueil › Widgets › The Fridge Door. Les réglages s'ouvrent : autoriser l'accès
-   aux agendas (et à Tasks.org ou Agendula), importer les réglages de Todo Agenda si besoin, puis
+   aux agendas (et à Tasks.org, Agendula ou Task Norris), importer les réglages de Todo Agenda si besoin, puis
    « Ajouter le widget ».
 
 Chaque push sur `main` lance les tests, compile l'APK (GitHub Actions), publie une version
@@ -80,7 +80,7 @@ signé avec une clé de debug et rien n'est publié.
 ## Vie privée
 
 Rien ne sort du téléphone : l'appli n'a pas accès à Internet (pas de permission `INTERNET`, vérifié
-par un test). Elle lit tes agendas et tes tâches (Tasks.org, Agendula) sur le téléphone, pour les afficher.
+par un test). Elle lit tes agendas et tes tâches (Tasks.org, Agendula, Task Norris) sur le téléphone, pour les afficher.
 
 ## Organisation du code
 
@@ -89,7 +89,8 @@ app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ format/    DatePattern : format libre des dates ; CharSymbols : symboles (testés)
 ├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; Occurrences, TimeUntil, Titles (testés)
 ├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs
-├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula)
+├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula),
+│             TaskNorrisSource (Task Norris)
 ├─ widget/    AgendaWidget, Renderer (mise en forme), WidgetColors (couleurs du kit), Scheduler (mises à jour), OpenActivity (relais)
 ├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, AboutActivity, TodoAgendaImport (testé),
 │             ColorPickerDialog, SymbolPickerDialog

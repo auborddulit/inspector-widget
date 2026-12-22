@@ -33,6 +33,7 @@ import fr.auborddulit.fridgedoor.data.WidgetConfig
 import fr.auborddulit.fridgedoor.format.CharSymbols
 import fr.auborddulit.fridgedoor.format.DatePattern
 import fr.auborddulit.fridgedoor.sources.AgendulaSource
+import fr.auborddulit.fridgedoor.sources.TaskNorrisSource
 import fr.auborddulit.fridgedoor.sources.CalendarSource
 import fr.auborddulit.fridgedoor.sources.TasksOrgSource
 import fr.auborddulit.fridgedoor.ui.Kit
@@ -280,7 +281,25 @@ class ConfigActivity : KitActivity() {
             }
         }
 
-        if (TasksOrgSource.hasPermission(this) || AgendulaSource.hasPermission(this)) {
+        kit.subheading(card, getString(R.string.task_norris))
+        when {
+            !TaskNorrisSource.isInstalled(this) -> kit.help(card, getString(R.string.task_norris_not_installed), top = 0f)
+            !TaskNorrisSource.sharesLists(this) -> kit.help(card, getString(R.string.task_norris_too_old), top = 0f)
+            !TaskNorrisSource.hasPermission(this) -> kit.row(card, getString(R.string.allow_task_norris), titleColor = kit.accentColor) {
+                TaskNorrisSource.permissionToRequest(this)?.let { requestPermissions(arrayOf(it), REQ_TASK_NORRIS) }
+            }
+            else -> {
+                val lists = TaskNorrisSource.lists(this)
+                if (lists.isEmpty()) kit.help(card, getString(R.string.no_task_norris_lists), top = 0f)
+                for (l in lists) {
+                    source(card, Sources.taskNorrisList(l.id), symbols, l.title, l.account, l.color, l.id in config.taskNorrisLists) { on ->
+                        set(config.copy(taskNorrisLists = if (on) config.taskNorrisLists + l.id else config.taskNorrisLists - l.id))
+                    }
+                }
+            }
+        }
+
+        if (TasksOrgSource.hasPermission(this) || AgendulaSource.hasPermission(this) || TaskNorrisSource.hasPermission(this)) {
             kit.switchRow(card, getString(R.string.undated_tasks), getString(R.string.undated_tasks_help), config.undatedTasks) {
                 set(config.copy(undatedTasks = it))
             }
@@ -587,6 +606,7 @@ class ConfigActivity : KitActivity() {
         const val REQ_TASKS = 2
         const val REQ_IMPORT = 3
         const val REQ_AGENDULA = 4
+        const val REQ_TASK_NORRIS = 5
         const val PREVIEW_ROWS = 6
     }
 }

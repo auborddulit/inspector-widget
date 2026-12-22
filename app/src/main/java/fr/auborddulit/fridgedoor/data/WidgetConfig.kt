@@ -17,6 +17,8 @@ data class WidgetConfig(
     val taskLists: Set<Long> = emptySet(),
     /** Listes d'Agendula (leurs numéros ne sont pas ceux de Tasks.org). */
     val agendulaLists: Set<Long> = emptySet(),
+    /** Listes de Task Norris (synchro intégrée ; leurs numéros commencent à 1 000 000 000). */
+    val taskNorrisLists: Set<Long> = emptySet(),
     val days: Int = 90,
     // ------------------------------------------------------------------ dates en en-tête
     val showHeaders: Boolean = true,
@@ -78,6 +80,7 @@ data class WidgetConfig(
         .put("calendars", JSONArray(calendars.sorted()))
         .put("taskLists", JSONArray(taskLists.sorted()))
         .put("agendulaLists", JSONArray(agendulaLists.sorted()))
+        .put("taskNorrisLists", JSONArray(taskNorrisLists.sorted()))
         .put("days", days)
         .put("showHeaders", showHeaders)
         .put("headerPattern", headerPattern)
@@ -139,6 +142,7 @@ data class WidgetConfig(
                 calendars = ids("calendars", d.calendars),
                 taskLists = ids("taskLists", d.taskLists),
                 agendulaLists = ids("agendulaLists", d.agendulaLists),
+                taskNorrisLists = ids("taskNorrisLists", d.taskNorrisLists),
                 days = o.optInt("days", d.days).coerceIn(1, 3650),
                 showHeaders = o.optBoolean("showHeaders", d.showHeaders),
                 headerPattern = o.optString("headerPattern", d.headerPattern).ifBlank { d.headerPattern },

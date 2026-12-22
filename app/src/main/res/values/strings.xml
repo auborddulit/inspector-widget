@@ -29,7 +29,7 @@
     <string name="main_background">%1$s background</string>
     <string name="main_tap_widget">Tap a widget to change its settings.</string>
     <string name="main_add_another">To add another one: long press on an empty spot of your home screen, then Widgets › The Fridge Door.</string>
-    <string name="main_what_it_does">The widget shows your upcoming events and tasks, day by day. It reads the phone\'s calendars, and the tasks of Tasks.org and Agendula.</string>
+    <string name="main_what_it_does">The widget shows your upcoming events and tasks, day by day. It reads the phone\'s calendars, and the tasks of Tasks.org, Agendula and Task Norris.</string>
     <!-- Réglages de l'appli -->
     <string name="settings_widgets">Widgets</string>
     <string name="refresh_every">Refresh every</string>
@@ -40,7 +40,7 @@
     <string name="settings_footer" translatable="false">%1$s %2$s · GPL-3.0</string>
     <!-- À propos -->
     <string name="about_whats_new_help">The versions published on GitHub</string>
-    <string name="about_nothing_sent_detail">It reads your calendars and your tasks (Tasks.org, Agendula) on the phone, to show them. It never sends them.</string>
+    <string name="about_nothing_sent_detail">It reads your calendars and your tasks (Tasks.org, Agendula, Task Norris) on the phone, to show them. It never sends them.</string>
     <string name="about_license_name" translatable="false">GPL-3.0</string>
     <string name="about_source_host" translatable="false">GitHub</string>
     <string name="about_author_name" translatable="false">auborddulit</string>
@@ -70,6 +70,11 @@
     <string name="agendula_not_installed">Agendula is not installed.</string>
     <string name="allow_agendula">Allow Agendula access</string>
     <string name="no_agendula_lists">No task lists in Agendula. If Agendula keeps its tasks in Tasks.org, choose them above.</string>
+    <string name="task_norris">Tasks · Task Norris</string>
+    <string name="task_norris_not_installed">Task Norris is not installed.</string>
+    <string name="task_norris_too_old">Update Task Norris to show its lists here.</string>
+    <string name="allow_task_norris">Allow Task Norris access</string>
+    <string name="no_task_norris_lists">No lists from Task Norris. If it goes through Agendula, choose its lists in “Tasks · Agendula”.</string>
     <string name="undated_tasks">Tasks without a date</string>
     <string name="undated_tasks_help">At the very top, above today\'s date</string>
     <string name="import_todoagenda">Import Todo Agenda settings</string>

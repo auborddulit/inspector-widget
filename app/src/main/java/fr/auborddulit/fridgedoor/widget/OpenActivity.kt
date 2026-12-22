@@ -11,9 +11,10 @@ import android.provider.CalendarContract
 import android.widget.Toast
 import fr.auborddulit.fridgedoor.R
 import fr.auborddulit.fridgedoor.sources.AgendulaSource
+import fr.auborddulit.fridgedoor.sources.TaskNorrisSource
 
 /**
- * Relais invisible : le widget ne peut pas ouvrir directement l'agenda, Tasks.org ou Agendula
+ * Relais invisible : le widget ne peut pas ouvrir directement l'agenda, Tasks.org, Agendula ou Task Norris
  * (Android 14+ refuse les liens modifiables sans destinataire). Il ouvre cette activité,
  * qui ouvre à son tour l'événement, la tâche ou le jour touché, puis se ferme.
  */
@@ -23,7 +24,10 @@ class OpenActivity : Activity() {
         super.onCreate(savedInstanceState)
         val data = intent.data
         val agendulaTask = intent.getLongExtra(EXTRA_AGENDULA_TASK, -1L)
-        if (agendulaTask >= 0) {
+        val taskNorrisList = intent.getLongExtra(EXTRA_TASK_NORRIS_LIST, -1L)
+        if (taskNorrisList >= 0) {
+            openTaskNorris(taskNorrisList)
+        } else if (agendulaTask >= 0) {
             openAgendula(agendulaTask, intent.getLongExtra(EXTRA_AGENDULA_OCCURRENCE, -1L).takeIf { it >= 0 })
         } else if (data != null) {
             val view = Intent(Intent.ACTION_VIEW, data).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -42,6 +46,22 @@ class OpenActivity : Activity() {
             }
         }
         finish()
+    }
+
+    /** Task Norris n'a pas d'écran par élément : on l'ouvre sur la liste de l'élément touché. */
+    private fun openTaskNorris(listId: Long) {
+        val pkg = TaskNorrisSource.installed(this)
+        if (pkg == null) {
+            Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            startActivity(TaskNorrisSource.viewIntent(pkg, listId))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+        } catch (e: SecurityException) {
+            Toast.makeText(this, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+        }
     }
 
     /** Agendula n'ouvre pas de lien vers une tâche : on lance son écran principal avec le numéro de la tâche. */
@@ -63,6 +83,7 @@ class OpenActivity : Activity() {
     companion object {
         private const val EXTRA_AGENDULA_TASK = "fr.auborddulit.fridgedoor.extra.AGENDULA_TASK"
         private const val EXTRA_AGENDULA_OCCURRENCE = "fr.auborddulit.fridgedoor.extra.AGENDULA_OCCURRENCE"
+        private const val EXTRA_TASK_NORRIS_LIST = "fr.auborddulit.fridgedoor.extra.TASK_NORRIS_LIST"
 
         /** Modèle commun à toutes les lignes ; chaque ligne y ajoute son adresse ([fillIn]). */
         fun template(context: Context, widgetId: Int): PendingIntent = PendingIntent.getActivity(
@@ -78,5 +99,8 @@ class OpenActivity : Activity() {
         fun fillInAgendula(taskId: Long, occurrence: Long?): Intent = Intent()
             .putExtra(EXTRA_AGENDULA_TASK, taskId)
             .apply { if (occurrence != null) putExtra(EXTRA_AGENDULA_OCCURRENCE, occurrence) }
+
+        /** Une liste de Task Norris (on l'ouvre, il n'a pas d'écran par élément). */
+        fun fillInTaskNorris(listId: Long): Intent = Intent().putExtra(EXTRA_TASK_NORRIS_LIST, listId)
     }
 }

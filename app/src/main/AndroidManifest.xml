@@ -9,6 +9,9 @@
     <!-- Lire les tâches d'Agendula (version normale et version « offline ») -->
     <uses-permission android:name="de.jeanlucmakiola.agendula.permission.READ_TASKS" />
     <uses-permission android:name="de.jeanlucmakiola.agendula.offline.permission.READ_TASKS" />
+    <!-- Lire les listes de Task Norris en synchro intégrée (version normale et version de test) -->
+    <uses-permission android:name="io.github.auborddulit.tasknorris.permission.READ_TASKS" />
+    <uses-permission android:name="io.github.auborddulit.tasknorris.debug.permission.READ_TASKS" />
     <!-- Relancer les mises à jour après un redémarrage -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -19,6 +22,10 @@
         <provider android:authorities="de.jeanlucmakiola.agendula.tasks" />
         <package android:name="de.jeanlucmakiola.agendula.offline" />
         <provider android:authorities="de.jeanlucmakiola.agendula.offline.tasks" />
+        <package android:name="io.github.auborddulit.tasknorris" />
+        <provider android:authorities="io.github.auborddulit.tasknorris.tasks" />
+        <package android:name="io.github.auborddulit.tasknorris.debug" />
+        <provider android:authorities="io.github.auborddulit.tasknorris.debug.tasks" />
     </queries>
 
     <application

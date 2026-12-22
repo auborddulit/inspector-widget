@@ -30,6 +30,7 @@ import fr.auborddulit.fridgedoor.format.DatePattern
 import fr.auborddulit.fridgedoor.format.RelativeWords
 import fr.auborddulit.fridgedoor.settings.ConfigActivity
 import fr.auborddulit.fridgedoor.sources.AgendulaSource
+import fr.auborddulit.fridgedoor.sources.TaskNorrisSource
 import fr.auborddulit.fridgedoor.sources.CalendarSource
 import fr.auborddulit.fridgedoor.sources.TasksOrgSource
 import java.time.Instant
@@ -104,7 +105,8 @@ object Renderer {
         val to = today.plusDays(config.days + 1L).atStartOfDay(zone).toInstant().toEpochMilli()
         val items = CalendarSource.events(context, config.calendars, from, to) +
             TasksOrgSource.tasks(context, config.taskLists, zone) +
-            AgendulaSource.tasks(context, config.agendulaLists, zone)
+            AgendulaSource.tasks(context, config.agendulaLists, zone) +
+            TaskNorrisSource.tasks(context, config.taskNorrisLists)
         val rows = AgendaBuilder.build(items, now, config.agendaOptions())
         if (rows.none { it is Row.Entry }) return Content.Message(lc.getString(R.string.empty_nothing))
         val style = Style(context, lc, config, colors, now)
@@ -258,10 +260,13 @@ object Renderer {
                 .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, item.start ?: 0L)
                 .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, item.end ?: 0L)
                 .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, item.allDay)
-            Kind.TASK -> if (Sources.isAgendula(item.source)) {
-                OpenActivity.fillInAgendula(item.id, item.occurrence)
-            } else {
-                OpenActivity.fillIn(TasksOrgSource.viewUri(item.id))
+            Kind.TASK -> {
+                val taskNorrisList = Sources.taskNorrisListId(item.source)
+                when {
+                    taskNorrisList != null -> OpenActivity.fillInTaskNorris(taskNorrisList)
+                    Sources.isAgendula(item.source) -> OpenActivity.fillInAgendula(item.id, item.occurrence)
+                    else -> OpenActivity.fillIn(TasksOrgSource.viewUri(item.id))
+                }
             }
         }
     }
