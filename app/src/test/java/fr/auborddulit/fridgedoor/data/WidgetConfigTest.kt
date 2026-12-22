@@ -9,7 +9,7 @@ class WidgetConfigTest {
     @Test
     fun roundTrip() {
         val c = WidgetConfig(
-            calendars = setOf(3, 11), taskLists = setOf(1), agendulaLists = setOf(1, 7), days = 30, headerPattern = "EEE d MMM",
+            calendars = setOf(3, 11), taskLists = setOf(1), agendulaLists = setOf(1, 7), taskNorrisLists = setOf(1_000_000_001L), days = 30, headerPattern = "EEE d MMM",
             headerUppercase = false, language = "", textScale = 120, background = Look.FOND_SEMI,
             textTone = Look.TEXTE_SOMBRE, headerColor = "ocre", headerCustom = 0xFF102030.toInt(),
             colorMark = WidgetConfig.MARK_SYMBOL, barWidth = 8, symbols = mapOf("cal:1" to "★", "list:1" to "☐", "agendula:7" to "✓"),

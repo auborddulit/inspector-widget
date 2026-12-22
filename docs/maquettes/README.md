@@ -13,3 +13,5 @@ Ce sont des maquettes : les noms d'agendas et les événements sont inventés.
 | `04b-reglage-widget-milieu-planche.png` | Réglages d'un widget : dates en en-tête, événements et tâches |
 | `04c-reglage-widget-apparence-planche.png` | Réglages d'un widget : apparence et bouton du bas |
 | `05-widget-fonds-planche.png` | Le widget sur un fond d'écran : opaque, semi-transparent, transparent |
+| `06a-task-norris-listes-planche.png` | Réglages d'un widget : les listes de Task Norris, et leurs éléments en haut de l'aperçu |
+| `06b-task-norris-permission-planche.png` | Réglages d'un widget : la demande d'accès à Task Norris |

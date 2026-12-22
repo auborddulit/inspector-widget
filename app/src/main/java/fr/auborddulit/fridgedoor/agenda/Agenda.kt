@@ -23,18 +23,22 @@ data class AgendaItem(
     val allDay: Boolean,
     val color: Int,
     val location: String? = null,
-    /** Agenda ou liste d'origine ([Sources.calendar] / [Sources.taskList] / [Sources.agendulaList]) : symbole, réglages. */
+    /** Agenda ou liste d'origine ([Sources.calendar] / [Sources.taskList] / [Sources.agendulaList] / [Sources.taskNorrisList]). */
     val source: String = "",
     /** Tâche répétée d'Agendula : l'occurrence (son ancre RECURRENCE-ID), pour l'ouvrir. */
     val occurrence: Long? = null,
 )
 
-/** Clés des agendas et des listes de tâches (Tasks.org, Agendula), pour les réglages par source (symbole…). */
+/** Clés des agendas et des listes de tâches (Tasks.org, Agendula, Task Norris), pour les réglages par source (symbole…). */
 object Sources {
     fun calendar(id: Long) = "cal:$id"
     fun taskList(id: Long) = "list:$id"
     fun agendulaList(id: Long) = "agendula:$id"
     fun isAgendula(source: String) = source.startsWith("agendula:")
+    fun taskNorrisList(id: Long) = "tasknorris:$id"
+
+    /** Numéro de la liste de Task Norris d'une clé [taskNorrisList], ou null pour une autre source. */
+    fun taskNorrisListId(source: String): Long? = source.removePrefix("tasknorris:").takeIf { it != source }?.toLongOrNull()
 }
 
 /** Une ligne du widget. */

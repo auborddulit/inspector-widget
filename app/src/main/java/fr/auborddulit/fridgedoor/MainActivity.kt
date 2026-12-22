@@ -42,7 +42,7 @@ class MainActivity : KitActivity() {
         val r = resources
         val parts = ArrayList<String>()
         val calendars = config.calendars.size
-        val lists = config.taskLists.size + config.agendulaLists.size
+        val lists = config.taskLists.size + config.agendulaLists.size + config.taskNorrisLists.size
         if (calendars > 0) parts += r.getQuantityString(R.plurals.calendars_count, calendars, calendars)
         if (lists > 0) parts += r.getQuantityString(R.plurals.task_lists_count, lists, lists)
         if (parts.isEmpty()) parts += getString(R.string.main_no_source)
