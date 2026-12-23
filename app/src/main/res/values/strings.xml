@@ -45,7 +45,7 @@
     <string name="about_source_host" translatable="false">GitHub</string>
     <string name="about_author_name" translatable="false">auborddulit</string>
     <string name="about_libraries_description">Libraries: %1$d. Tap to show them.</string>
-    <string name="about_credit">Replaces Todo Agenda, by yvolk (andstatus), whose settings it imports.</string>
+    <string name="about_credit">Replaces Todo Agenda, by yvolk (andstatus).</string>
     <!-- Réglages d'un widget -->
     <string name="preview_caption">%1$s · with your real calendars</string>
     <string name="config_applied_now">Each setting applies right away.</string>
@@ -77,11 +77,6 @@
     <string name="no_task_norris_lists">No lists from Task Norris. If it goes through Agendula, choose its lists in “Tasks · Agendula”.</string>
     <string name="undated_tasks">Tasks without a date</string>
     <string name="undated_tasks_help">At the very top, above today\'s date</string>
-    <string name="import_todoagenda">Import Todo Agenda settings</string>
-    <string name="import_not_todoagenda">This file is not a Todo Agenda settings backup. Choose the .json file saved by Todo Agenda.</string>
-    <string name="import_done">Todo Agenda settings imported.</string>
-    <string name="import_done_missing">Settings imported. Not found on this phone: %1$s</string>
-    <string name="import_unreadable">This file can\'t be read. Copy it onto the phone, then try again.</string>
     <string name="symbols_help">Tap the symbol next to a calendar or a list to choose it (★ ♥ ☐ ✈…, or any character); ● if none. It takes the color of its calendar and replaces the emoji at the start of its titles (🎂 of birthdays…).</string>
     <string name="symbol_of">Symbol for %1$s</string>
     <string name="symbol_other">Or type any character:</string>

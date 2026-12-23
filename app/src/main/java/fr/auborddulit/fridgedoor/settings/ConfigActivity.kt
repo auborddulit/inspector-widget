@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -26,7 +25,6 @@ import fr.auborddulit.fridgedoor.agenda.Sources
 import fr.auborddulit.fridgedoor.core.inLanguage
 import fr.auborddulit.fridgedoor.core.localeOf
 import fr.auborddulit.fridgedoor.core.withAlpha
-import fr.auborddulit.fridgedoor.data.AppPrefs
 import fr.auborddulit.fridgedoor.data.ConfigStore
 import fr.auborddulit.fridgedoor.data.Look
 import fr.auborddulit.fridgedoor.data.WidgetConfig
@@ -44,7 +42,6 @@ import fr.auborddulit.fridgedoor.widget.Updater
 import fr.auborddulit.fridgedoor.widget.WidgetColors
 import fr.auborddulit.fridgedoor.widget.relativeWords
 import io.github.auborddulit.kit.base.R as KitR
-import java.io.FileNotFoundException
 import java.time.LocalDate
 import java.util.concurrent.Executors
 import org.json.JSONObject
@@ -120,7 +117,7 @@ class ConfigActivity : KitActivity() {
 
     // ------------------------------------------------------------------ écran
 
-    /** Dessine tout l'écran (après une autorisation, un import, un choix qui montre d'autres réglages), en gardant la position. */
+    /** Dessine tout l'écran (après une autorisation, un choix qui montre d'autres réglages), en gardant la position. */
     private fun build() {
         val y = if (::screen.isInitialized) screen.root.findViewById<ScrollView>(R.id.kit_scroll)?.scrollY ?: 0 else 0
         screen = kit.screen(this, kit.subHeader(getString(R.string.widget_n, widgetNumber())) { finish() })
@@ -303,12 +300,6 @@ class ConfigActivity : KitActivity() {
             kit.switchRow(card, getString(R.string.undated_tasks), getString(R.string.undated_tasks_help), config.undatedTasks) {
                 set(config.copy(undatedTasks = it))
             }
-        }
-        kit.row(card, getString(R.string.import_todoagenda)) {
-            startActivityForResult(
-                Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),
-                REQ_IMPORT,
-            )
         }
         if (symbols) kit.help(body, getString(R.string.symbols_help))
     }
@@ -536,75 +527,11 @@ class ConfigActivity : KitActivity() {
         build()
     }
 
-    @Deprecated("Deprecated in Java")
-    @Suppress("DEPRECATION")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        val uri = data?.data
-        if (requestCode != REQ_IMPORT || resultCode != RESULT_OK || uri == null) return
-        // Lecture hors de l'écran : un fichier sur Nextcloud ou dans un cloud peut mettre du temps à arriver.
-        Thread {
-            val read = try {
-                Result.success(readText(uri))
-            } catch (e: Exception) {
-                Result.failure<String>(e)
-            }
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                read.fold(
-                    onSuccess = { applyImport(it) },
-                    onFailure = { screen.banner.show(getString(R.string.import_unreadable)) },
-                )
-            }
-        }.start()
-    }
-
-    /** Contenu du fichier choisi ; un fichier « virtuel » (certains clouds) est demandé en copie. */
-    private fun readText(uri: Uri): String {
-        val bytes = try {
-            contentResolver.openInputStream(uri)?.use { it.readBytes() }
-        } catch (e: FileNotFoundException) {
-            null
-        } ?: contentResolver.openTypedAssetFileDescriptor(uri, "*/*", null)?.use { afd ->
-            afd.createInputStream().use { it.readBytes() }
-        } ?: throw FileNotFoundException(uri.toString())
-        return bytes.decodeToString().removePrefix("\uFEFF")
-    }
-
-    private fun applyImport(text: String) {
-        val calendars = CalendarSource.calendars(this).map { SourceRef(it.id, it.title, it.account) }
-        val lists = TasksOrgSource.lists(this).map { SourceRef(it.id, it.title, it.account) }
-        val result = try {
-            TodoAgendaImport.import(text, config, calendars, lists)
-        } catch (e: TodoAgendaImport.NotTodoAgenda) {
-            screen.banner.show(getString(R.string.import_not_todoagenda))
-            return
-        }
-        val before = config
-        val refreshBefore = AppPrefs.refreshMinutes(this)
-        result.refreshMinutes?.let {
-            AppPrefs.setRefreshMinutes(this, it)
-            Scheduler.schedule(this)
-        }
-        set(result.config, rebuild = true)
-        val message = if (result.missing.isEmpty()) {
-            getString(R.string.import_done)
-        } else {
-            getString(R.string.import_done_missing, result.missing.joinToString(", "))
-        }
-        // L'import se défait : « Annuler » remet les réglages d'avant.
-        screen.banner.show(message, getString(KitR.string.kit_annuler)) {
-            AppPrefs.setRefreshMinutes(this, refreshBefore)
-            Scheduler.schedule(this)
-            set(before, rebuild = true)
-        }
-    }
-
     private companion object {
         const val STATE_CONFIG = "config"
         const val STATE_NEW = "new"
         const val REQ_CALENDAR = 1
         const val REQ_TASKS = 2
-        const val REQ_IMPORT = 3
         const val REQ_AGENDULA = 4
         const val REQ_TASK_NORRIS = 5
         const val PREVIEW_ROWS = 6

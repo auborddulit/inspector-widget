@@ -10,7 +10,7 @@ comme la page aimantée sur la porte du frigo.
 Il remplace [Todo Agenda](https://github.com/andstatus/todoagenda) pour un usage précis :
 quelques agendas (synchronisés par DAVx5, par exemple), des listes de tâches Tasks.org, Agendula ou Task Norris,
 une liste qui défile. Le code est réécrit à neuf, bien plus petit ; seuls les réglages utiles sont
-gardés, et ceux de Todo Agenda **s'importent** directement.
+gardés.
 
 ## Ce qu'il affiche
 
@@ -65,7 +65,7 @@ en emoji couleur, et remplace l'emoji écrit en tête des titres de son agenda :
 
 1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `TheFridgeDoor.apk`.
 2. Appui long sur l'accueil › Widgets › The Fridge Door. Les réglages s'ouvrent : autoriser l'accès
-   aux agendas (et à Tasks.org, Agendula ou Task Norris), importer les réglages de Todo Agenda si besoin, puis
+   aux agendas (et à Tasks.org, Agendula ou Task Norris), puis
    « Ajouter le widget ».
 
 Chaque push sur `main` lance les tests, compile l'APK (GitHub Actions), publie une version
@@ -92,7 +92,7 @@ app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula),
 │             TaskNorrisSource (Task Norris)
 ├─ widget/    AgendaWidget, Renderer (mise en forme), WidgetColors (couleurs du kit), Scheduler (mises à jour), OpenActivity (relais)
-├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, AboutActivity, TodoAgendaImport (testé),
+├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, AboutActivity,
 │             ColorPickerDialog, SymbolPickerDialog
 ├─ ui/        Kit : les éléments du kit graphisme dessinés avec les vues d'Android (sans Material ni AppCompat)
 ├─ core/      Palette (accents du kit), Util
@@ -104,9 +104,8 @@ communs, police Outfit). Après un clonage : `git submodule update --init`. L'ic
 `branding/arcticons/the_fridge_door.svg`.
 
 Les tests JVM (`app/src/test`) couvrent le format des dates, le rangement de l'agenda (journées
-entières, plusieurs jours, fuseaux, tâches), les réglages, l'import d'une vraie sauvegarde de Todo
-Agenda (anonymisée), la conversion des anciens réglages, les traductions, la typographie française
-et l'absence d'accès à Internet.
+entières, plusieurs jours, fuseaux, tâches), les réglages, la conversion des anciens réglages, les traductions,
+la typographie française et l'absence d'accès à Internet.
 
 ## Langues / Translations
 

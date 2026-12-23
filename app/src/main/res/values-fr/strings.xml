@@ -36,7 +36,7 @@
     <string name="about_whats_new_help">Les versions publiées sur GitHub</string>
     <string name="about_nothing_sent_detail">Elle lit tes agendas et tes tâches (Tasks.org, Agendula, Task Norris) sur le téléphone, pour les afficher. Elle ne les envoie jamais.</string>
     <string name="about_libraries_description">Bibliothèques : %1$d. Touche pour les afficher.</string>
-    <string name="about_credit">Remplace Todo Agenda, de yvolk (andstatus), dont elle importe les réglages.</string>
+    <string name="about_credit">Remplace Todo Agenda, de yvolk (andstatus).</string>
     <!-- Réglages d'un widget -->
     <string name="preview_caption">%1$s · avec tes vrais agendas</string>
     <string name="config_applied_now">Chaque réglage s\'applique tout de suite.</string>
@@ -66,11 +66,6 @@
     <string name="no_task_norris_lists">Aucune liste de Task Norris. S\'il passe par Agendula, choisis ses listes dans « Tâches · Agendula ».</string>
     <string name="undated_tasks">Tâches sans date</string>
     <string name="undated_tasks_help">Tout en haut, au-dessus de la date du jour</string>
-    <string name="import_todoagenda">Importer les réglages de Todo Agenda</string>
-    <string name="import_not_todoagenda">Ce fichier n\'est pas une sauvegarde des réglages de Todo Agenda. Choisis le fichier .json enregistré par Todo Agenda.</string>
-    <string name="import_done">Réglages de Todo Agenda importés.</string>
-    <string name="import_done_missing">Réglages importés. Introuvables sur ce téléphone : %1$s</string>
-    <string name="import_unreadable">Ce fichier ne peut pas être lu. Copie-le sur le téléphone, puis réessaie.</string>
     <string name="symbols_help">Touche le symbole à côté d\'un agenda ou d\'une liste pour le choisir (★ ♥ ☐ ✈…, ou n\'importe quel caractère) ; ● sinon. Il prend la couleur de son agenda et remplace l\'emoji en tête de ses titres (🎂 des anniversaires…).</string>
     <string name="symbol_of">Symbole de %1$s</string>
     <string name="symbol_other">Ou tape n\'importe quel caractère :</string>
