@@ -38,6 +38,38 @@
     <string name="language_en" translatable="false">English</string>
     <string name="app_language_help">For the app. The widget\'s language (dates, “Today”…) is set in each widget.</string>
     <string name="settings_footer" translatable="false">%1$s %2$s · GPL-3.0</string>
+    <!-- Mes données : export et import des réglages -->
+    <string name="export_settings">Export my settings</string>
+    <string name="export_settings_help">To a file to keep: the app\'s settings and those of each widget.</string>
+    <string name="import_settings">Import settings</string>
+    <string name="import_settings_help">From an exported file.</string>
+    <string name="my_data_help">The file contains the names of your calendars, your lists and their accounts. It contains neither your events nor your tasks.</string>
+    <string name="export_done">Settings exported.</string>
+    <string name="export_done_partial">Settings exported, except what comes from: %1$s. Allow access in a widget\'s settings, then export again.</string>
+    <string name="export_failed">The file couldn\'t be written. Choose another folder, then try again.</string>
+    <string name="source_calendars">the phone\'s calendars</string>
+    <string name="import_not_settings">This file doesn\'t contain the app\'s settings. Choose the .json file created by “Export my settings”.</string>
+    <string name="import_too_recent">This file comes from a newer version of the app. Update the app, then try again.</string>
+    <string name="import_unreadable">This file can\'t be read. Copy it onto the phone, then try again.</string>
+    <string name="import_done">Settings imported.</string>
+    <string name="import_done_missing">Settings imported. Not found on this phone: %1$s</string>
+    <string name="import_app">App settings</string>
+    <string name="import_app_too">Take them too</string>
+    <string name="import_app_help">Refresh, theme, accent color and language</string>
+    <string name="configuration_n">Configuration %1$d</string>
+    <string name="import_widget_takes">Takes configuration %1$d from the file:\n%2$s</string>
+    <string name="import_widget_keeps">Keeps its current settings</string>
+    <string name="import_keep">Keep its current settings</string>
+    <string name="import_choices_help">Tap a widget to choose another configuration. If access to your calendars or lists is missing, the app will ask you for it.</string>
+    <string name="import_no_widget_help">Add your widgets, then import the file again: you will choose their configuration. You can already take the app\'s settings.</string>
+    <string name="import_file_no_widget">This file contains no widget configuration.</string>
+    <string name="import_nothing">Nothing to import: choose at least one thing to take.</string>
+    <string name="action_import">Import</string>
+    <string name="import_widget_help">Takes a widget from an exported file.</string>
+    <string name="import_which">Which configuration do you want?</string>
+    <string name="source_tasks_org" translatable="false">Tasks.org</string>
+    <string name="source_agendula" translatable="false">Agendula</string>
+    <string name="source_task_norris" translatable="false">Task Norris</string>
     <!-- À propos -->
     <string name="about_whats_new_help">The versions published on GitHub</string>
     <string name="about_nothing_sent_detail">It reads your calendars and your tasks (Tasks.org, Agendula, Task Norris) on the phone, to show them. It never sends them.</string>

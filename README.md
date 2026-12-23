@@ -31,7 +31,7 @@ s'applique tout de suite. Les [maquettes validées](docs/maquettes) montrent cha
 
 **Réglages de l'appli** (roue ⚙ de l'accueil) : fréquence d'actualisation, commune à tous les widgets ;
 thème (Système · Clair · Sombre) et couleur d'accent (Système ou un des 6 accents du kit) ;
-langue de l'appli (Android 13 et plus) ; « À propos ».
+langue de l'appli (Android 13 et plus) ; export et import des réglages ; « À propos ».
 
 **Réglages d'un widget** (en le posant, depuis l'accueil, ou avec le crayon du launcher), avec un aperçu
 en direct en haut : sources ; nombre de jours ; dates en en-tête (format, majuscules, trait, langue du
@@ -52,6 +52,16 @@ Les widgets posés avant le kit sont convertis une fois, sans changer d'un coup 
 l'était à 90 % ou plus, semi-transparent de 40 à 89 %, transparent en dessous ; texte clair s'il était
 clair ; les dates gardent leur couleur (en Perso, gris compris). La fréquence d'actualisation prend la
 plus petite des widgets.
+
+### Exporter et importer les réglages
+
+⚙ › « Mes données » enregistre tous les réglages dans un fichier `.json` : ceux de l'appli et ceux de
+chaque widget. L'import se fait au même endroit (on choisit quelle configuration va à quel widget) ou
+en haut des réglages d'un widget. Il demande les autorisations qui manquent, et se défait avec « Annuler ».
+
+Les agendas et les listes sont retrouvés par leur nom et leur compte ; ceux qui manquent sont signalés.
+Le fichier contient ces noms et ces comptes, mais aucun événement ni aucune tâche. Il ne dépend ni du nom
+ni de l'identifiant de l'appli.
 
 ### Symboles
 
@@ -93,7 +103,7 @@ app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula),
 │             TaskNorrisSource (Task Norris)
 ├─ widget/    AgendaWidget, Renderer (mise en forme), WidgetColors (couleurs du kit), Scheduler (mises à jour), OpenActivity (relais)
-├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, AboutActivity,
+├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, ImportActivity, SettingsTransfer, AboutActivity,
 │             ColorPickerDialog, SymbolPickerDialog
 ├─ ui/        Kit : les éléments du kit graphisme dessinés avec les vues d'Android (sans Material ni AppCompat)
 ├─ core/      Palette (accents du kit), Util
@@ -122,7 +132,7 @@ All texts live in `app/src/main/res/values/strings.xml` (English, the reference)
 1. Copy `values/strings.xml` to `values-<lang>/strings.xml` and translate every text (not `app_name`).
 2. Keep the placeholders (`%1$s`, `%1$d`, `%d`, `%%`) and escape apostrophes (`\'`).
 3. Add the language to `app/src/main/res/xml/locales_config.xml`, and to the language choices in
-   `settings/ConfigActivity.kt` and `settings/AppSettingsActivity.kt` (`languages`). Common texts
+   `settings/ConfigActivity.kt` and `settings/AppSettingsActivity.kt` (`languages`), and to `LANGUAGES` in `data/AppPrefs.kt`. Common texts
    (Settings, Theme, About…) come from the graphic kit (`kit-graphisme-app`).
 4. Open a pull request: `TranslationsTest` checks that every text exists with the same placeholders.
 

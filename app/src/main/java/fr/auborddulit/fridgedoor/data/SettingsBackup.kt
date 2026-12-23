@@ -106,17 +106,19 @@ object SettingsBackup {
             SOURCE_KEYS.forEach { display.remove(it) }
             array.put(JSONObject().put("display", display).put("sources", sources))
         }
-        val appJson = JSONObject()
-        app.refreshMinutes?.let { appJson.put("refreshMinutes", it) }
-        app.theme?.let { appJson.put("theme", it) }
-        app.accent?.let { appJson.put("accent", it) }
-        app.language?.let { appJson.put("language", it) }
         val root = JSONObject()
             .put("format", FORMAT)
             .put("formatVersion", FORMAT_VERSION)
-            .put("app", appJson)
+            .put("app", appToJson(app))
             .put("widgets", array)
         return Exported(root.toString(2), unreadable)
+    }
+
+    fun appToJson(app: App): JSONObject = JSONObject().apply {
+        app.refreshMinutes?.let { put("refreshMinutes", it) }
+        app.theme?.let { put("theme", it) }
+        app.accent?.let { put("accent", it) }
+        app.language?.let { put("language", it) }
     }
 
     // ------------------------------------------------------------------ import
@@ -135,7 +137,7 @@ object SettingsBackup {
 
         val widgets = root.optJSONArray("widgets") ?: JSONArray()
         return Backup(
-            app = readApp(root.optJSONObject("app") ?: JSONObject()),
+            app = appFromJson(root.optJSONObject("app") ?: JSONObject()),
             widgets = (0 until widgets.length()).mapNotNull { widgets.optJSONObject(it) }.map { w ->
                 val display = w.optJSONObject("display") ?: JSONObject()
                 SOURCE_KEYS.forEach { display.remove(it) }
@@ -144,7 +146,8 @@ object SettingsBackup {
         )
     }
 
-    private fun readApp(o: JSONObject) = App(
+    /** Lecture tolérante : une valeur absente ou inconnue vaut null. */
+    fun appFromJson(o: JSONObject) = App(
         refreshMinutes = o.optInt("refreshMinutes", 0).takeIf { it > 0 }?.coerceAtMost(1440),
         theme = o.optString("theme").takeIf { it in AppPrefs.THEMES },
         accent = o.optString("accent").takeIf { it == Look.COULEUR_SYSTEME || it in Look.ACCENTS },

@@ -32,6 +32,35 @@
     <string name="refresh_every">Actualiser toutes les</string>
     <string name="refresh_help">Pour tous les widgets. Ils se mettent aussi à jour dès qu\'un agenda change, et juste après minuit.</string>
     <string name="app_language_help">Pour l\'appli. La langue du widget (dates, « Aujourd\'hui »…) se règle dans chaque widget.</string>
+    <!-- Mes données : export et import des réglages -->
+    <string name="export_settings">Exporter mes réglages</string>
+    <string name="export_settings_help">Dans un fichier à garder : les réglages de l\'appli et ceux de chaque widget.</string>
+    <string name="import_settings">Importer des réglages</string>
+    <string name="import_settings_help">Depuis un fichier exporté.</string>
+    <string name="my_data_help">Le fichier contient les noms de tes agendas, de tes listes et de leurs comptes. Il ne contient ni tes événements ni tes tâches.</string>
+    <string name="export_done">Réglages exportés.</string>
+    <string name="export_done_partial">Réglages exportés, sauf ce qui vient de : %1$s. Autorise l\'accès dans les réglages d\'un widget, puis exporte à nouveau.</string>
+    <string name="export_failed">Le fichier n\'a pas pu être écrit. Choisis un autre dossier, puis réessaie.</string>
+    <string name="source_calendars">agendas du téléphone</string>
+    <string name="import_not_settings">Ce fichier ne contient pas de réglages de l\'appli. Choisis le fichier .json créé par « Exporter mes réglages ».</string>
+    <string name="import_too_recent">Ce fichier vient d\'une version plus récente de l\'appli. Mets l\'appli à jour, puis réessaie.</string>
+    <string name="import_unreadable">Ce fichier ne peut pas être lu. Copie-le sur le téléphone, puis réessaie.</string>
+    <string name="import_done">Réglages importés.</string>
+    <string name="import_done_missing">Réglages importés. Introuvables sur ce téléphone : %1$s</string>
+    <string name="import_app">Réglages de l\'appli</string>
+    <string name="import_app_too">Les reprendre aussi</string>
+    <string name="import_app_help">Actualisation, thème, couleur d\'accent et langue</string>
+    <string name="configuration_n">Configuration %1$d</string>
+    <string name="import_widget_takes">Reprend la configuration %1$d du fichier :\n%2$s</string>
+    <string name="import_widget_keeps">Garde ses réglages actuels</string>
+    <string name="import_keep">Garder ses réglages actuels</string>
+    <string name="import_choices_help">Touche un widget pour choisir une autre configuration. Si l\'accès à tes agendas ou à tes listes manque, l\'appli te le demandera.</string>
+    <string name="import_no_widget_help">Pose tes widgets, puis importe à nouveau le fichier : tu choisiras leur configuration. Tu peux déjà reprendre les réglages de l\'appli.</string>
+    <string name="import_file_no_widget">Ce fichier ne contient aucune configuration de widget.</string>
+    <string name="import_nothing">Rien à importer : choisis au moins une chose à reprendre.</string>
+    <string name="action_import">Importer</string>
+    <string name="import_widget_help">Reprend un widget d\'un fichier exporté.</string>
+    <string name="import_which">Quelle configuration reprendre ?</string>
     <!-- À propos -->
     <string name="about_whats_new_help">Les versions publiées sur GitHub</string>
     <string name="about_nothing_sent_detail">Elle lit tes agendas et tes tâches (Tasks.org, Agendula, Task Norris) sur le téléphone, pour les afficher. Elle ne les envoie jamais.</string>

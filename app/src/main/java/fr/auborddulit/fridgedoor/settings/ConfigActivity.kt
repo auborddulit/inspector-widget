@@ -27,6 +27,7 @@ import fr.auborddulit.fridgedoor.core.localeOf
 import fr.auborddulit.fridgedoor.core.withAlpha
 import fr.auborddulit.fridgedoor.data.ConfigStore
 import fr.auborddulit.fridgedoor.data.Look
+import fr.auborddulit.fridgedoor.data.SettingsBackup
 import fr.auborddulit.fridgedoor.data.WidgetConfig
 import fr.auborddulit.fridgedoor.format.CharSymbols
 import fr.auborddulit.fridgedoor.format.DatePattern
@@ -65,6 +66,9 @@ class ConfigActivity : KitActivity() {
     private val reader = Executors.newSingleThreadExecutor()
     private var generation = 0
 
+    /** Import en attente d'une autorisation : le fichier, et le rang du widget à y reprendre. */
+    private var waitingImport: Pair<String, Int>? = null
+
     /** Le widget et l'aperçu sont redessinés un instant après le dernier changement (curseurs). */
     private val redraw = Runnable {
         Updater.update(this, intArrayOf(widgetId))
@@ -78,6 +82,7 @@ class ConfigActivity : KitActivity() {
             finish()
             return
         }
+        waitingImport = savedInstanceState?.getString(STATE_IMPORT_TEXT)?.let { it to savedInstanceState.getInt(STATE_IMPORT_INDEX) }
         val stored = ConfigStore.load(this, widgetId)
         isNew = savedInstanceState?.getBoolean(STATE_NEW) ?: (stored == null)
         config = savedInstanceState?.getString(STATE_CONFIG)?.let { WidgetConfig.fromJson(JSONObject(it)) }
@@ -93,6 +98,10 @@ class ConfigActivity : KitActivity() {
         super.onSaveInstanceState(outState)
         if (::config.isInitialized) outState.putString(STATE_CONFIG, config.toJson().toString())
         outState.putBoolean(STATE_NEW, isNew)
+        waitingImport?.let { (text, index) ->
+            outState.putString(STATE_IMPORT_TEXT, text)
+            outState.putInt(STATE_IMPORT_INDEX, index)
+        }
     }
 
     override fun onDestroy() {
@@ -117,12 +126,13 @@ class ConfigActivity : KitActivity() {
 
     // ------------------------------------------------------------------ écran
 
-    /** Dessine tout l'écran (après une autorisation, un choix qui montre d'autres réglages), en gardant la position. */
+    /** Dessine tout l'écran (après une autorisation, un import, un choix qui montre d'autres réglages), en gardant la position. */
     private fun build() {
         val y = if (::screen.isInitialized) screen.root.findViewById<ScrollView>(R.id.kit_scroll)?.scrollY ?: 0 else 0
         screen = kit.screen(this, kit.subHeader(getString(R.string.widget_n, widgetNumber())) { finish() })
         val body = screen.body
         previewSection(body)
+        importSection(body)
         sourcesSection(body)
         periodSection(body)
         headersSection(body)
@@ -220,6 +230,74 @@ class ConfigActivity : KitActivity() {
                 }
             }
         }
+    }
+
+    // ------------------------------------------------------------------ import
+
+    /** Tout en haut : c'est la première chose à faire quand on repose un widget. */
+    @Suppress("DEPRECATION")
+    private fun importSection(body: LinearLayout) {
+        val card = kit.card(body)
+        (card.layoutParams as LinearLayout.LayoutParams).topMargin = kit.dp(14f)
+        kit.row(card, getString(R.string.import_settings), getString(R.string.import_widget_help)) {
+            startActivityForResult(SettingsTransfer.openIntent(), REQ_IMPORT)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val uri = data?.data
+        if (requestCode != REQ_IMPORT || resultCode != RESULT_OK || uri == null) return
+        // Lecture hors de l'écran : un fichier sur Nextcloud ou dans un cloud peut mettre du temps à arriver.
+        val app = applicationContext
+        Thread {
+            val opened = SettingsTransfer.open(app, uri)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (opened.text == null) screen.banner.show(getString(opened.error)) else chooseImport(opened.text)
+            }
+        }.start()
+    }
+
+    /** Un fichier avec plusieurs widgets : lequel reprendre ici ? */
+    private fun chooseImport(text: String) {
+        val widgets = SettingsBackup.parse(text).widgets
+        when (widgets.size) {
+            0 -> screen.banner.show(getString(R.string.import_file_no_widget))
+            1 -> startImport(widgets.single(), text, 0)
+            else -> AlertDialog.Builder(this)
+                .setTitle(R.string.import_which)
+                .setItems(
+                    widgets.mapIndexed { i, w -> kit.twoLines(getString(R.string.configuration_n, i + 1), widgetSummary(w)) }.toTypedArray(),
+                ) { _, i -> startImport(widgets[i], text, i) }
+                .setNegativeButton(R.string.action_cancel, null)
+                .show()
+        }
+    }
+
+    /** Demande d'abord les accès qui manquent, sinon les agendas ne seraient pas retrouvés. */
+    private fun startImport(widget: SettingsBackup.SavedWidget, text: String, index: Int) {
+        val permissions = SettingsTransfer.permissionsNeeded(this, listOf(widget))
+        if (permissions.isEmpty()) {
+            applyImport(widget)
+        } else {
+            waitingImport = text to index
+            requestPermissions(permissions, REQ_IMPORT_ACCESS)
+        }
+    }
+
+    private fun applyImport(widget: SettingsBackup.SavedWidget) {
+        val before = config
+        val resolved = SettingsTransfer.resolve(this, widget)
+        set(resolved.config, rebuild = true)
+        val message = if (resolved.missing.isEmpty()) {
+            getString(R.string.import_done)
+        } else {
+            getString(R.string.import_done_missing, resolved.missing.joinToString(", "))
+        }
+        // L'import se défait : « Annuler » remet les réglages d'avant.
+        screen.banner.show(message, getString(KitR.string.kit_annuler)) { set(before, rebuild = true) }
     }
 
     // ------------------------------------------------------------------ sources
@@ -520,6 +598,13 @@ class ConfigActivity : KitActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_IMPORT_ACCESS) {
+            // Demande interrompue : rien n'est importé. Accès refusé : ce qui manque est signalé.
+            val (text, index) = waitingImport ?: return
+            waitingImport = null
+            if (grantResults.isNotEmpty()) applyImport(SettingsBackup.parse(text).widgets[index])
+            return
+        }
         val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
         if (requestCode == REQ_CALENDAR && granted && config.calendars.isEmpty()) {
             set(config.copy(calendars = visibleCalendars()))
@@ -530,10 +615,14 @@ class ConfigActivity : KitActivity() {
     private companion object {
         const val STATE_CONFIG = "config"
         const val STATE_NEW = "new"
+        const val STATE_IMPORT_TEXT = "import_text"
+        const val STATE_IMPORT_INDEX = "import_index"
         const val REQ_CALENDAR = 1
         const val REQ_TASKS = 2
+        const val REQ_IMPORT = 3
         const val REQ_AGENDULA = 4
         const val REQ_TASK_NORRIS = 5
+        const val REQ_IMPORT_ACCESS = 6
         const val PREVIEW_ROWS = 6
     }
 }
