@@ -1,11 +1,12 @@
-# The Fridge Door
+# Inspector Widget
 
-*Le frigo n'oublie rien.* · *The fridge never forgets.*
+*Go go widget-o-agenda !* · *Go go gadget agenda!*
+
+Anciennement The Fridge Door.
 
 <img src="docs/icon.png" alt="" width="96" align="right">
 
-Un widget d'agenda Android, simple : **tes événements et tes tâches à venir, jour par jour**,
-comme la page aimantée sur la porte du frigo.
+Un widget d'agenda Android, simple : **tes événements et tes tâches à venir, jour par jour**.
 
 Il remplace [Todo Agenda](https://github.com/andstatus/todoagenda) pour un usage précis :
 quelques agendas (synchronisés par DAVx5, par exemple), des listes de tâches Tasks.org, Agendula ou Task Norris,
@@ -73,8 +74,8 @@ en emoji couleur, et remplace l'emoji écrit en tête des titres de son agenda :
 
 ## Installer
 
-1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `TheFridgeDoor.apk`.
-2. Appui long sur l'accueil › Widgets › The Fridge Door. Les réglages s'ouvrent : autoriser l'accès
+1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `InspectorWidget.apk`.
+2. Appui long sur l'accueil › Widgets › Inspector Widget. Les réglages s'ouvrent : autoriser l'accès
    aux agendas (et à Tasks.org, Agendula ou Task Norris), puis
    « Ajouter le widget ».
 
@@ -95,7 +96,7 @@ par un test). Elle lit tes agendas et tes tâches (Tasks.org, Agendula, Task Nor
 ## Organisation du code
 
 ```
-app/src/main/java/fr/auborddulit/fridgedoor/
+app/src/main/java/fr/auborddulit/inspectorwidget/
 ├─ format/    DatePattern : format libre des dates ; CharSymbols : symboles (testés)
 ├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; Occurrences, TimeUntil, Titles (testés)
 ├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs,
@@ -120,11 +121,11 @@ anciens réglages, les traductions, la typographie française et l'absence d'acc
 
 ## Langues / Translations
 
-The Fridge Door est en **anglais** (langue par défaut) et en **français**. L'appli suit la langue du
+Inspector Widget est en **anglais** (langue par défaut) et en **français**. L'appli suit la langue du
 téléphone ou celle choisie dans ses réglages ; le widget a sa propre langue (réglage « Langue du
 widget ») : par défaut l'anglais, même sur un téléphone en français.
 
-### Translating The Fridge Door
+### Translating Inspector Widget
 
 All texts live in `app/src/main/res/values/strings.xml` (English, the reference) and
 `app/src/main/res/values-<lang>/strings.xml` (one per translation). To add a language:

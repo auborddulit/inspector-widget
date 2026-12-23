@@ -8,14 +8,14 @@ plugins {
 // Numéro de build fourni par GitHub Actions (1 en local)
 val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 // Préfixe de version, dans gradle.properties (lu aussi par le workflow de release)
-val versionPrefix = providers.gradleProperty("fridgedoor.version").get()
+val versionPrefix = providers.gradleProperty("inspectorwidget.version").get()
 
 android {
-    namespace = "fr.auborddulit.fridgedoor"
+    namespace = "fr.auborddulit.inspectorwidget"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "fr.auborddulit.fridgedoor"
+        applicationId = "fr.auborddulit.inspectorwidget"
         minSdk = 31
         targetSdk = 35
         versionCode = buildNumber

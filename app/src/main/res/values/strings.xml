@@ -3,9 +3,9 @@
      Common texts (Settings, Theme, About…) come from the graphic kit: @string/kit_… -->
 <resources>
     <!-- Nom et signature -->
-    <string name="app_name" translatable="false">The Fridge Door</string>
-    <string name="app_name_strong" translatable="false">Door</string>
-    <string name="signature">The fridge never forgets.</string>
+    <string name="app_name" translatable="false">Inspector Widget</string>
+    <string name="app_name_strong" translatable="false">Widget</string>
+    <string name="signature">Go go gadget agenda!</string>
     <string name="widget_description">Your upcoming events and tasks, day by day</string>
     <!-- Widget -->
     <string name="today">Today</string>
@@ -21,14 +21,14 @@
     <!-- Accueil -->
     <string name="main_widgets">My widgets</string>
     <string name="main_no_widget">No widget yet.</string>
-    <string name="main_how_to_add">To add one: long press on an empty spot of your home screen, then Widgets › The Fridge Door.</string>
+    <string name="main_how_to_add">To add one: long press on an empty spot of your home screen, then Widgets › Inspector Widget.</string>
     <string name="main_settings_where">Its settings open as soon as you add it. You will find them here again, or by long pressing the widget, then the pencil.</string>
     <string name="widget_n">Widget %1$d</string>
     <string name="main_not_set_up">Not set up yet</string>
     <string name="main_no_source">No source chosen</string>
     <string name="main_background">%1$s background</string>
     <string name="main_tap_widget">Tap a widget to change its settings.</string>
-    <string name="main_add_another">To add another one: long press on an empty spot of your home screen, then Widgets › The Fridge Door.</string>
+    <string name="main_add_another">To add another one: long press on an empty spot of your home screen, then Widgets › Inspector Widget.</string>
     <string name="main_what_it_does">The widget shows your upcoming events and tasks, day by day. It reads the phone\'s calendars, and the tasks of Tasks.org, Agendula and Task Norris.</string>
     <!-- Réglages de l'appli -->
     <string name="settings_widgets">Widgets</string>

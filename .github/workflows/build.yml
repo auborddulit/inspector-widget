@@ -1,4 +1,4 @@
-# Fabrication de The Fridge Door : la fabrication commune du kit graphisme (guide de style, § 13).
+# Fabrication d'Inspector Widget : la fabrication commune du kit graphisme (guide de style, § 13).
 # - Demande de fusion : essais + APK d'essai (artefact « apk-essai »), sans la vraie clé.
 # - Fusion dans main : APK signé, publié en vX.Y.N et sous « latest ».
 # Le nom de ce fichier ne change pas : le numéro de fabrication (N, et le versionCode) continue.
@@ -23,8 +23,8 @@ jobs:
       contents: write # seul le travail « Publication » écrit, sans voir la clé
     uses: auborddulit/kit-graphisme-app/.github/workflows/fabriquer-apk.yml@main
     with:
-      nom: The Fridge Door
-      fichier: TheFridgeDoor.apk
+      nom: Inspector Widget
+      fichier: InspectorWidget.apk
       essais: testReleaseUnitTest
       signature: |
         KEYSTORE_FILE=fichier
