@@ -53,6 +53,10 @@
         <activity
             android:name=".settings.AboutActivity"
             android:exported="false" />
+        <!-- Import d'un fichier de réglages : que reprendre, et pour quel widget -->
+        <activity
+            android:name=".settings.ImportActivity"
+            android:exported="false" />
 
         <!-- Réglages d'un widget (à l'ajout, et à nouveau avec le crayon du launcher) -->
         <activity

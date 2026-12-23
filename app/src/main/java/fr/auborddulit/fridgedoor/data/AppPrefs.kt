@@ -12,6 +12,10 @@ object AppPrefs {
     const val THEME_SYSTEME = "system"
     const val THEME_CLAIR = "light"
     const val THEME_SOMBRE = "dark"
+    val THEMES = listOf(THEME_SYSTEME, THEME_CLAIR, THEME_SOMBRE)
+
+    /** Langues de l'appli : "" = celle du téléphone (Android 13 et plus, qui la retient lui-même). */
+    val LANGUAGES = listOf("", "fr", "en")
 
     /** Choix proposés pour « Actualiser toutes les », en minutes. */
     val REFRESH_CHOICES = listOf(5, 10, 15, 30, 60, 120)

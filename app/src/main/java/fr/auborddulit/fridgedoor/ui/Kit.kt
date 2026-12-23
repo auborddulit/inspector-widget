@@ -763,8 +763,12 @@ class Banner(private val kit: Kit, root: FrameLayout) {
         accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         addView(text, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         addView(action)
-        setOnClickListener { hide() }
+        setOnClickListener {
+            hide()
+            onDismiss?.invoke()
+        }
     }
+    private var onDismiss: (() -> Unit)? = null
 
     init {
         root.addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM).apply {
@@ -772,8 +776,10 @@ class Banner(private val kit: Kit, root: FrameLayout) {
         })
     }
 
-    fun show(message: String, actionLabel: String? = null, onAction: (() -> Unit)? = null) {
+    /** [onDismiss] : le bandeau a été touché pour le fermer, sans choisir l'action. */
+    fun show(message: String, actionLabel: String? = null, onDismiss: (() -> Unit)? = null, onAction: (() -> Unit)? = null) {
         text.text = message
+        this.onDismiss = onDismiss
         if (actionLabel != null && onAction != null) {
             action.text = actionLabel
             // L'accent en version inversée, lisible sur le bandeau (couleur du texte du kit).

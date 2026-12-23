@@ -10,7 +10,7 @@ comme la page aimantée sur la porte du frigo.
 Il remplace [Todo Agenda](https://github.com/andstatus/todoagenda) pour un usage précis :
 quelques agendas (synchronisés par DAVx5, par exemple), des listes de tâches Tasks.org, Agendula ou Task Norris,
 une liste qui défile. Le code est réécrit à neuf, bien plus petit ; seuls les réglages utiles sont
-gardés, et ceux de Todo Agenda **s'importent** directement.
+gardés.
 
 ## Ce qu'il affiche
 
@@ -31,7 +31,7 @@ s'applique tout de suite. Les [maquettes validées](docs/maquettes) montrent cha
 
 **Réglages de l'appli** (roue ⚙ de l'accueil) : fréquence d'actualisation, commune à tous les widgets ;
 thème (Système · Clair · Sombre) et couleur d'accent (Système ou un des 6 accents du kit) ;
-langue de l'appli (Android 13 et plus) ; « À propos ».
+langue de l'appli (Android 13 et plus) ; export et import des réglages ; « À propos ».
 
 **Réglages d'un widget** (en le posant, depuis l'accueil, ou avec le crayon du launcher), avec un aperçu
 en direct en haut : sources ; nombre de jours ; dates en en-tête (format, majuscules, trait, langue du
@@ -53,6 +53,16 @@ l'était à 90 % ou plus, semi-transparent de 40 à 89 %, transparent en dessous
 clair ; les dates gardent leur couleur (en Perso, gris compris). La fréquence d'actualisation prend la
 plus petite des widgets.
 
+### Exporter et importer les réglages
+
+⚙ › « Mes données » enregistre tous les réglages dans un fichier `.json` : ceux de l'appli et ceux de
+chaque widget. L'import se fait au même endroit (on choisit quelle configuration va à quel widget) ou
+en haut des réglages d'un widget. Il demande les autorisations qui manquent, et se défait avec « Annuler ».
+
+Les agendas et les listes sont retrouvés par leur nom et leur compte ; ceux qui manquent sont signalés.
+Le fichier contient ces noms et ces comptes, mais aucun événement ni aucune tâche. Il ne dépend ni du nom
+ni de l'identifiant de l'appli.
+
 ### Symboles
 
 Chaque agenda et chaque liste de tâches est marqué soit par une **barre** de sa couleur, soit par
@@ -65,7 +75,7 @@ en emoji couleur, et remplace l'emoji écrit en tête des titres de son agenda :
 
 1. Sur le téléphone, ouvrir **[Releases → latest](../../releases/tag/latest)** et toucher `TheFridgeDoor.apk`.
 2. Appui long sur l'accueil › Widgets › The Fridge Door. Les réglages s'ouvrent : autoriser l'accès
-   aux agendas (et à Tasks.org, Agendula ou Task Norris), importer les réglages de Todo Agenda si besoin, puis
+   aux agendas (et à Tasks.org, Agendula ou Task Norris), puis
    « Ajouter le widget ».
 
 Chaque push sur `main` lance les tests, compile l'APK (GitHub Actions), publie une version
@@ -88,11 +98,12 @@ par un test). Elle lit tes agendas et tes tâches (Tasks.org, Agendula, Task Nor
 app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ format/    DatePattern : format libre des dates ; CharSymbols : symboles (testés)
 ├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; Occurrences, TimeUntil, Titles (testés)
-├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs
+├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs,
+│             SettingsBackup (fichier de réglages : export et import, testé)
 ├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula),
 │             TaskNorrisSource (Task Norris)
 ├─ widget/    AgendaWidget, Renderer (mise en forme), WidgetColors (couleurs du kit), Scheduler (mises à jour), OpenActivity (relais)
-├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, AboutActivity, TodoAgendaImport (testé),
+├─ settings/  ConfigActivity (réglages d'un widget), AppSettingsActivity, ImportActivity, SettingsTransfer, AboutActivity,
 │             ColorPickerDialog, SymbolPickerDialog
 ├─ ui/        Kit : les éléments du kit graphisme dessinés avec les vues d'Android (sans Material ni AppCompat)
 ├─ core/      Palette (accents du kit), Util
@@ -104,9 +115,8 @@ communs, police Outfit). Après un clonage : `git submodule update --init`. L'ic
 `branding/arcticons/the_fridge_door.svg`.
 
 Les tests JVM (`app/src/test`) couvrent le format des dates, le rangement de l'agenda (journées
-entières, plusieurs jours, fuseaux, tâches), les réglages, l'import d'une vraie sauvegarde de Todo
-Agenda (anonymisée), la conversion des anciens réglages, les traductions, la typographie française
-et l'absence d'accès à Internet.
+entières, plusieurs jours, fuseaux, tâches), les réglages, leur export et leur import, la conversion des
+anciens réglages, les traductions, la typographie française et l'absence d'accès à Internet.
 
 ## Langues / Translations
 
@@ -122,7 +132,7 @@ All texts live in `app/src/main/res/values/strings.xml` (English, the reference)
 1. Copy `values/strings.xml` to `values-<lang>/strings.xml` and translate every text (not `app_name`).
 2. Keep the placeholders (`%1$s`, `%1$d`, `%d`, `%%`) and escape apostrophes (`\'`).
 3. Add the language to `app/src/main/res/xml/locales_config.xml`, and to the language choices in
-   `settings/ConfigActivity.kt` and `settings/AppSettingsActivity.kt` (`languages`). Common texts
+   `settings/ConfigActivity.kt` and `settings/AppSettingsActivity.kt` (`languages`), and to `LANGUAGES` in `data/AppPrefs.kt`. Common texts
    (Settings, Theme, About…) come from the graphic kit (`kit-graphisme-app`).
 4. Open a pull request: `TranslationsTest` checks that every text exists with the same placeholders.
 
