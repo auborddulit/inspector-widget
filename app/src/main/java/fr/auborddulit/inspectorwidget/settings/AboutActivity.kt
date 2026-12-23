@@ -44,6 +44,7 @@ class AboutActivity : KitActivity() {
             }, LinearLayout.LayoutParams(kit.dp(60f), kit.dp(60f)))
             addView(TextView(context).apply {
                 text = kit.wordmark(30)
+                gravity = Gravity.CENTER
                 setPadding(0, kit.dp(8f), 0, kit.dp(2f))
             })
             addView(TextView(context).apply {
