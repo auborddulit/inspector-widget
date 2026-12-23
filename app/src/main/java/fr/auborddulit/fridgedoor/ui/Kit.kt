@@ -138,7 +138,7 @@ class Kit(val context: Context) {
         minimumHeight = dp(72f)
         setPadding(dp(20f), 0, dp(14f), 0)
         addView(ImageView(context).apply {
-            setImageResource(R.drawable.ic_frigo)
+            setImageResource(R.drawable.ic_ressort)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(dp(40f), dp(40f)))
         addView(TextView(context).apply {

@@ -112,7 +112,7 @@ app/src/main/java/fr/auborddulit/fridgedoor/
 
 Le kit graphisme est un sous-module Git (`kit-graphisme-app/`, module `kit-base` : couleurs, textes
 communs, police Outfit). Après un clonage : `git submodule update --init`. L'icône au trait est dans
-`branding/arcticons/the_fridge_door.svg`.
+`branding/arcticons/inspector_widget.svg`.
 
 Les tests JVM (`app/src/test`) couvrent le format des dates, le rangement de l'agenda (journées
 entières, plusieurs jours, fuseaux, tâches), les réglages, leur export et leur import, la conversion des
