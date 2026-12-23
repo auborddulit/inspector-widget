@@ -39,7 +39,7 @@ class AboutActivity : KitActivity() {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(0, kit.dp(4f), 0, kit.dp(18f))
             addView(ImageView(context).apply {
-                setImageResource(R.drawable.ic_frigo)
+                setImageResource(R.drawable.ic_ressort)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, LinearLayout.LayoutParams(kit.dp(60f), kit.dp(60f)))
             addView(TextView(context).apply {
