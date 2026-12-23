@@ -2,7 +2,7 @@
 <!-- Textes en français. Mêmes clés que values/strings.xml (anglais). Textes communs : ceux du kit (@string/kit_…). -->
 <resources>
     <!-- Nom et signature -->
-    <string name="signature">Le frigo n\'oublie rien.</string>
+    <string name="signature">Go go widget-o-agenda !</string>
     <string name="widget_description">Tes événements et tâches à venir, jour par jour</string>
     <!-- Widget -->
     <string name="today">Aujourd\'hui</string>
@@ -18,14 +18,14 @@
     <!-- Accueil -->
     <string name="main_widgets">Mes widgets</string>
     <string name="main_no_widget">Aucun widget pour l\'instant.</string>
-    <string name="main_how_to_add">Pour en poser un : appui long sur un espace libre de l\'écran d\'accueil, puis Widgets › The Fridge Door.</string>
+    <string name="main_how_to_add">Pour en poser un : appui long sur un espace libre de l\'écran d\'accueil, puis Widgets › Inspector Widget.</string>
     <string name="main_settings_where">Ses réglages s\'ouvrent dès que tu le poses. Tu les retrouveras ici, ou en touchant longuement le widget, puis le crayon.</string>
     <string name="widget_n">Widget %1$d</string>
     <string name="main_not_set_up">Pas encore réglé</string>
     <string name="main_no_source">Aucune source choisie</string>
     <string name="main_background">fond %1$s</string>
     <string name="main_tap_widget">Touche un widget pour changer ses réglages.</string>
-    <string name="main_add_another">Pour en poser un autre : appui long sur un espace libre de l\'écran d\'accueil, puis Widgets › The Fridge Door.</string>
+    <string name="main_add_another">Pour en poser un autre : appui long sur un espace libre de l\'écran d\'accueil, puis Widgets › Inspector Widget.</string>
     <string name="main_what_it_does">Le widget montre tes événements et tes tâches à venir, jour par jour. Il lit les agendas du téléphone, et les tâches de Tasks.org, d\'Agendula et de Task Norris.</string>
     <!-- Réglages de l'appli -->
     <string name="settings_widgets">Widgets</string>

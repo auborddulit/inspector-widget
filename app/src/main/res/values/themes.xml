@@ -3,7 +3,7 @@
      les réglages de l'appli (version sombre dans values-night).
      La couleur d'accent est posée par-dessus (themes_accents.xml). -->
 <resources>
-    <style name="Theme.FridgeDoor" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <style name="Theme.InspectorWidget" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@color/kit_fond</item>

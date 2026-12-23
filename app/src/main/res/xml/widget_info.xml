@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Widget redimensionnable ; réglages à l'ajout, et à nouveau plus tard (crayon du launcher). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:configure="fr.auborddulit.fridgedoor.settings.ConfigActivity"
+    android:configure="fr.auborddulit.inspectorwidget.settings.ConfigActivity"
     android:description="@string/widget_description"
     android:initialLayout="@layout/widget_agenda"
     android:minWidth="180dp"
