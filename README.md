@@ -88,7 +88,8 @@ par un test). Elle lit tes agendas et tes tâches (Tasks.org, Agendula, Task Nor
 app/src/main/java/fr/auborddulit/fridgedoor/
 ├─ format/    DatePattern : format libre des dates ; CharSymbols : symboles (testés)
 ├─ agenda/    AgendaBuilder : événements et tâches → lignes du widget ; Occurrences, TimeUntil, Titles (testés)
-├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs
+├─ data/      WidgetConfig et Look (réglages d'un widget, conversion des anciens, testés), ConfigStore, AppPrefs,
+│             SettingsBackup (fichier de réglages : export et import, testé)
 ├─ sources/   CalendarSource (agendas d'Android), TasksOrgSource (Tasks.org), AgendulaSource (Agendula),
 │             TaskNorrisSource (Task Norris)
 ├─ widget/    AgendaWidget, Renderer (mise en forme), WidgetColors (couleurs du kit), Scheduler (mises à jour), OpenActivity (relais)
@@ -104,8 +105,8 @@ communs, police Outfit). Après un clonage : `git submodule update --init`. L'ic
 `branding/arcticons/the_fridge_door.svg`.
 
 Les tests JVM (`app/src/test`) couvrent le format des dates, le rangement de l'agenda (journées
-entières, plusieurs jours, fuseaux, tâches), les réglages, la conversion des anciens réglages, les traductions,
-la typographie française et l'absence d'accès à Internet.
+entières, plusieurs jours, fuseaux, tâches), les réglages, leur export et leur import, la conversion des
+anciens réglages, les traductions, la typographie française et l'absence d'accès à Internet.
 
 ## Langues / Translations
 
