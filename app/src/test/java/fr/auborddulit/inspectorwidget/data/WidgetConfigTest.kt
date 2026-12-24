@@ -17,6 +17,16 @@ class WidgetConfigTest {
         assertEquals(c, WidgetConfig.fromJson(JSONObject(c.toJson().toString())))
     }
 
+    /** La colonne des symboles se cale sur eux : ceux des sources non affichées ne comptent pas. */
+    @Test
+    fun shownSymbolsIgnoreHiddenSources() {
+        val symbols = mapOf("cal:1" to "★", "cal:9" to "★★★", "agendula:7" to "✓", "tasknorris:5" to "☐")
+        val c = WidgetConfig(calendars = setOf(1), agendulaLists = setOf(7), taskNorrisLists = setOf(5), symbols = symbols)
+        assertEquals(setOf("★", "✓", "☐"), c.shownSymbols())
+        assertEquals(setOf("★", "●"), WidgetConfig(calendars = setOf(1, 2), taskLists = setOf(9), symbols = symbols).shownSymbols())
+        assertEquals(emptySet<String>(), WidgetConfig().shownSymbols())
+    }
+
     @Test
     fun oldDotMarkBecomesSymbol() {
         assertEquals(WidgetConfig.MARK_SYMBOL, WidgetConfig.fromJson(JSONObject("""{"colorMark":"dot"}""")).colorMark)

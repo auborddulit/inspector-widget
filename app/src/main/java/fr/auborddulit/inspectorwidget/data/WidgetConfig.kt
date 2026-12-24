@@ -1,6 +1,7 @@
 package fr.auborddulit.inspectorwidget.data
 
 import fr.auborddulit.inspectorwidget.agenda.AgendaOptions
+import fr.auborddulit.inspectorwidget.agenda.Sources
 import fr.auborddulit.inspectorwidget.format.CharSymbols
 import fr.auborddulit.inspectorwidget.format.DatePattern
 import org.json.JSONArray
@@ -66,6 +67,13 @@ data class WidgetConfig(
 
     /** Symbole d'une source, ou null. */
     fun symbolOf(source: String): String? = symbols[source]?.takeIf { it.isNotEmpty() }
+
+    /** Symboles des agendas et des listes affichés, [DEFAULT_SYMBOL] compris s'il sert. */
+    fun shownSymbols(): Set<String> {
+        val sources = calendars.map(Sources::calendar) + taskLists.map(Sources::taskList) +
+            agendulaLists.map(Sources::agendulaList) + taskNorrisLists.map(Sources::taskNorrisList)
+        return sources.map { symbolOf(it) ?: DEFAULT_SYMBOL }.toSet()
+    }
 
     fun agendaOptions() = AgendaOptions(
         days = days,
