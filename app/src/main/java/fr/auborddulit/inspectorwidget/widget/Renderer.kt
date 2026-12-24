@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
+import android.graphics.Paint
 import android.net.Uri
 import android.provider.CalendarContract
 import android.text.format.DateFormat
@@ -39,7 +40,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.math.roundToInt
+import kotlin.math.ceil
 
 /** Mots relatifs dans la langue d'un contexte (voir [inLanguage]). */
 fun Context.relativeWords() = RelativeWords(
@@ -57,8 +58,6 @@ object Renderer {
     private const val DETAILS_SP = 16f
     private const val UNTIL_SP = 15f
 
-    /** Largeur de la colonne des symboles, en tailles de titre : celle d'un emoji, un peu plus. */
-    private const val SYMBOL_EM = 1.3f
     private const val END_SP = 16f
 
     fun render(context: Context, widgetId: Int): RemoteViews {
@@ -150,6 +149,17 @@ object Renderer {
         private val words = lc.relativeWords()
         private val scale = config.textScale / 100f
         private val metrics = context.resources.displayMetrics
+
+        /**
+         * Largeur (px) de la colonne des symboles : celle du plus large des symboles du widget.
+         * Les titres commencent ainsi tous au même endroit, sans vide inutile.
+         */
+        private val symbolColumn: Int by lazy {
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale, metrics)
+            }
+            ceil(config.shownSymbols().maxOfOrNull { paint.measureText(CharSymbols.display(it)) } ?: 0f).toInt()
+        }
         private val timeFormat = DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a", locale)
 
         fun row(row: Row): RemoteViews = when (row) {
@@ -221,10 +231,7 @@ object Renderer {
                 setTextViewText(R.id.symbol, CharSymbols.display(symbol))
                 tint(R.id.symbol, "setTextColor", color)
                 setTextViewTextSize(R.id.symbol, TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale)
-                // Une colonne de même largeur pour tous les symboles (● est plus étroit que ★ ou 🎂) :
-                // les titres commencent tous au même endroit. Un symbole plus long l'élargit, sans être coupé.
-                val column = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, TITLE_SP * scale * SYMBOL_EM, metrics)
-                setInt(R.id.symbol, "setMinWidth", column.roundToInt())
+                setInt(R.id.symbol, "setMinWidth", symbolColumn)
             }
         }
 
