@@ -2,28 +2,28 @@
 <!-- La couleur d'accent choisie dans les réglages de l'appli, posée sur le thème des écrans
      (« Système » : celle du thème, la couleur du fond d'écran). -->
 <resources>
-    <style name="Accent.Sarcelle" parent="">
-        <item name="android:colorAccent">@color/kit_sarcelle</item>
-        <item name="android:colorControlActivated">@color/kit_sarcelle</item>
+    <style name="Accent.Grenat" parent="">
+        <item name="android:colorAccent">@color/kit_grenat</item>
+        <item name="android:colorControlActivated">@color/kit_grenat</item>
     </style>
-    <style name="Accent.Bleu" parent="">
-        <item name="android:colorAccent">@color/kit_bleu</item>
-        <item name="android:colorControlActivated">@color/kit_bleu</item>
+    <style name="Accent.Abricot" parent="">
+        <item name="android:colorAccent">@color/kit_abricot</item>
+        <item name="android:colorControlActivated">@color/kit_abricot</item>
     </style>
-    <style name="Accent.Prune" parent="">
-        <item name="android:colorAccent">@color/kit_prune</item>
-        <item name="android:colorControlActivated">@color/kit_prune</item>
+    <style name="Accent.Genet" parent="">
+        <item name="android:colorAccent">@color/kit_genet</item>
+        <item name="android:colorControlActivated">@color/kit_genet</item>
     </style>
-    <style name="Accent.Cuivre" parent="">
-        <item name="android:colorAccent">@color/kit_cuivre</item>
-        <item name="android:colorControlActivated">@color/kit_cuivre</item>
+    <style name="Accent.Sapin" parent="">
+        <item name="android:colorAccent">@color/kit_sapin</item>
+        <item name="android:colorControlActivated">@color/kit_sapin</item>
     </style>
-    <style name="Accent.Ocre" parent="">
-        <item name="android:colorAccent">@color/kit_ocre</item>
-        <item name="android:colorControlActivated">@color/kit_ocre</item>
+    <style name="Accent.Torrent" parent="">
+        <item name="android:colorAccent">@color/kit_torrent</item>
+        <item name="android:colorControlActivated">@color/kit_torrent</item>
     </style>
-    <style name="Accent.Vert" parent="">
-        <item name="android:colorAccent">@color/kit_vert</item>
-        <item name="android:colorControlActivated">@color/kit_vert</item>
+    <style name="Accent.Gentiane" parent="">
+        <item name="android:colorAccent">@color/kit_gentiane</item>
+        <item name="android:colorControlActivated">@color/kit_gentiane</item>
     </style>
 </resources>

@@ -41,7 +41,8 @@ object AppPrefs {
 
     /** Accent de l'appli : [Look.COULEUR_SYSTEME] ou un de [Look.ACCENTS]. */
     fun accent(context: Context): String =
-        prefs(context).getString(KEY_ACCENT, Look.COULEUR_SYSTEME)?.takeIf { it == Look.COULEUR_SYSTEME || it in Look.ACCENTS }
+        Look.couleurActuelle(prefs(context).getString(KEY_ACCENT, null))
+            ?.takeIf { it == Look.COULEUR_SYSTEME || it in Look.ACCENTS }
             ?: Look.COULEUR_SYSTEME
 
     fun setAccent(context: Context, accent: String) = prefs(context).edit().putString(KEY_ACCENT, accent).apply()

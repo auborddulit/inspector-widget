@@ -167,8 +167,8 @@ data class WidgetConfig(
                 textScale = o.optInt("textScale", d.textScale).coerceIn(30, 300),
                 background = o.optString("background").takeIf { it in Look.FONDS } ?: d.background,
                 textTone = if (o.optString("textTone") == Look.TEXTE_SOMBRE) Look.TEXTE_SOMBRE else Look.TEXTE_CLAIR,
-                headerColor = o.optString("headerAccent")
-                    .takeIf { it == Look.COULEUR_SYSTEME || it == Look.COULEUR_PERSO || it in Look.ACCENTS } ?: d.headerColor,
+                headerColor = Look.couleurActuelle(o.optString("headerAccent"))
+                    ?.takeIf { it == Look.COULEUR_SYSTEME || it == Look.COULEUR_PERSO || it in Look.ACCENTS } ?: d.headerColor,
                 headerCustom = (if (o.has("headerCustom")) o.optInt("headerCustom", d.headerCustom) else d.headerCustom) or OPAQUE,
                 // « dot » (v0.2) : la pastille est devenue le symbole par défaut, ●.
                 colorMark = when (o.optString("colorMark", d.colorMark)) {

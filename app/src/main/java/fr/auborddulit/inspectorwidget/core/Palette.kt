@@ -30,28 +30,28 @@ object Palette {
     /** Les 6 accents du kit, dans l'ordre de [Look.ACCENTS]. */
     val ACCENTS = listOf(
         Accent(
-            "sarcelle", Kit.color.kit_sarcelle, Kit.color.kit_sarcelle_doux, Kit.color.kit_sarcelle_texte_doux,
-            Kit.color.kit_sarcelle_sur_accent, Kit.string.kit_accent_sarcelle,
+            "grenat", Kit.color.kit_grenat, Kit.color.kit_grenat_doux, Kit.color.kit_grenat_texte_doux,
+            Kit.color.kit_grenat_sur_accent, Kit.string.kit_accent_grenat,
         ),
         Accent(
-            "bleu", Kit.color.kit_bleu, Kit.color.kit_bleu_doux, Kit.color.kit_bleu_texte_doux,
-            Kit.color.kit_bleu_sur_accent, Kit.string.kit_accent_bleu,
+            "abricot", Kit.color.kit_abricot, Kit.color.kit_abricot_doux, Kit.color.kit_abricot_texte_doux,
+            Kit.color.kit_abricot_sur_accent, Kit.string.kit_accent_abricot,
         ),
         Accent(
-            "prune", Kit.color.kit_prune, Kit.color.kit_prune_doux, Kit.color.kit_prune_texte_doux,
-            Kit.color.kit_prune_sur_accent, Kit.string.kit_accent_prune,
+            "genet", Kit.color.kit_genet, Kit.color.kit_genet_doux, Kit.color.kit_genet_texte_doux,
+            Kit.color.kit_genet_sur_accent, Kit.string.kit_accent_genet,
         ),
         Accent(
-            "cuivre", Kit.color.kit_cuivre, Kit.color.kit_cuivre_doux, Kit.color.kit_cuivre_texte_doux,
-            Kit.color.kit_cuivre_sur_accent, Kit.string.kit_accent_cuivre,
+            "sapin", Kit.color.kit_sapin, Kit.color.kit_sapin_doux, Kit.color.kit_sapin_texte_doux,
+            Kit.color.kit_sapin_sur_accent, Kit.string.kit_accent_sapin,
         ),
         Accent(
-            "ocre", Kit.color.kit_ocre, Kit.color.kit_ocre_doux, Kit.color.kit_ocre_texte_doux,
-            Kit.color.kit_ocre_sur_accent, Kit.string.kit_accent_ocre,
+            "torrent", Kit.color.kit_torrent, Kit.color.kit_torrent_doux, Kit.color.kit_torrent_texte_doux,
+            Kit.color.kit_torrent_sur_accent, Kit.string.kit_accent_torrent,
         ),
         Accent(
-            "vert", Kit.color.kit_vert, Kit.color.kit_vert_doux, Kit.color.kit_vert_texte_doux,
-            Kit.color.kit_vert_sur_accent, Kit.string.kit_accent_vert,
+            "gentiane", Kit.color.kit_gentiane, Kit.color.kit_gentiane_doux, Kit.color.kit_gentiane_texte_doux,
+            Kit.color.kit_gentiane_sur_accent, Kit.string.kit_accent_gentiane,
         ),
     )
 
