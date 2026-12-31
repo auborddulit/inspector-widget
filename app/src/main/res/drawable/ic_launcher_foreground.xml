@@ -1,54 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône de l'appli : un agenda monté sur un ressort, avec une coche.
-     Dessin sur une toile de 48 (trait de 1, comme Arcticons), placé dans la zone sûre
-     de 66 dp au centre de l'icône adaptative de 108 dp (échelle 1,375, décalage 21). -->
+<!-- Fabriqué par kit-graphisme-app/outils/icones.py : ne pas modifier à la main. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <group
-        android:scaleX="1.375" android:scaleY="1.375"
-        android:translateX="21" android:translateY="21">
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:translateX="24"
+        android:translateY="24">
         <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
+            android:pathData="M 15.177 6.614 H 32.823 A 4.152 4.152 0 0 1 36.975 10.766 V 23.222 A 4.152 4.152 0 0 1 32.823 27.373 H 15.177 A 4.152 4.152 0 0 1 11.025 23.222 V 10.766 A 4.152 4.152 0 0 1 15.177 6.614 Z"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
             android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M15.5,7H32.5A4,4 0 0 1 36.5,11V23A4,4 0 0 1 32.5,27H15.5A4,4 0 0 1 11.5,23V11A4,4 0 0 1 15.5,7Z" />
+            android:strokeLineJoin="round" />
         <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
+            android:pathData="M 11.025 12.842 H 36.975"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
             android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M11.5,13H36.5" />
+            android:strokeLineJoin="round" />
         <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
+            android:pathData="M 17.772 3.5 V 9.209 M 30.228 3.5 V 9.209"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
             android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M18,4V9.5 M30,4V9.5" />
+            android:strokeLineJoin="round" />
         <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
+            android:pathData="M 19.848 20.108 L 22.962 23.222 L 28.671 16.994"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
             android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M20,20L23,23L28.5,17" />
+            android:strokeLineJoin="round" />
         <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
+            android:pathData="M 24 27.373 L 31.266 30.487 L 16.734 34.12 L 31.266 37.753 L 24 41.386 V 44.5"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
             android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M24,27L31,30L17,33.5L31,37L24,40.5V43.5" />
+            android:strokeLineJoin="round" />
         <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="1"
+            android:pathData="M 12.063 44.5 H 35.937"
+            android:strokeColor="#14181A"
+            android:strokeWidth="1.6"
             android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M12.5,43.5H35.5" />
+            android:strokeLineJoin="round" />
     </group>
 </vector>
