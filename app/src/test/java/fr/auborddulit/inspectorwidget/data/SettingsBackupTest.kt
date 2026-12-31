@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsBackupTest {
-    private val app = SettingsBackup.App(refreshMinutes = 30, theme = AppPrefs.THEME_SOMBRE, accent = "ocre", language = "fr")
+    private val app = SettingsBackup.App(refreshMinutes = 30, theme = AppPrefs.THEME_SOMBRE, accent = "genet", language = "fr")
 
     private val phone = mapOf(
         SourceType.CALENDAR to listOf(
@@ -118,7 +118,7 @@ class SettingsBackupTest {
                             {"type":"agendula","id":1,"title":"Bricolage","account":"","shown":true},
                             {"type":"task-norris","id":1000000001,"title":"Épicerie","account":"moi@exemple.org","shown":false}]}]}""",
         )
-        assertEquals(SettingsBackup.App(15, AppPrefs.THEME_CLAIR, "bleu", ""), b.app)
+        assertEquals(SettingsBackup.App(15, AppPrefs.THEME_CLAIR, "gentiane", ""), b.app)
         assertEquals(setOf(SourceType.CALENDAR, SourceType.TASKS_ORG, SourceType.AGENDULA), SettingsBackup.typesShown(b.widgets))
         val c = SettingsBackup.resolve(b.widgets.single(), phone).config
         assertEquals(

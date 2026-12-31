@@ -66,12 +66,12 @@ abstract class KitActivity : Activity() {
     }
 
     private fun accentStyle(key: String): Int? = when (key) {
-        "sarcelle" -> R.style.Accent_Sarcelle
-        "bleu" -> R.style.Accent_Bleu
-        "prune" -> R.style.Accent_Prune
-        "cuivre" -> R.style.Accent_Cuivre
-        "ocre" -> R.style.Accent_Ocre
-        "vert" -> R.style.Accent_Vert
+        "grenat" -> R.style.Accent_Grenat
+        "abricot" -> R.style.Accent_Abricot
+        "genet" -> R.style.Accent_Genet
+        "sapin" -> R.style.Accent_Sapin
+        "torrent" -> R.style.Accent_Torrent
+        "gentiane" -> R.style.Accent_Gentiane
         else -> null
     }
 }

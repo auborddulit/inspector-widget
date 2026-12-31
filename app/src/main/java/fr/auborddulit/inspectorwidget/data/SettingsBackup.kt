@@ -150,7 +150,7 @@ object SettingsBackup {
     fun appFromJson(o: JSONObject) = App(
         refreshMinutes = o.optInt("refreshMinutes", 0).takeIf { it > 0 }?.coerceAtMost(1440),
         theme = o.optString("theme").takeIf { it in AppPrefs.THEMES },
-        accent = o.optString("accent").takeIf { it == Look.COULEUR_SYSTEME || it in Look.ACCENTS },
+        accent = Look.couleurActuelle(o.optString("accent"))?.takeIf { it == Look.COULEUR_SYSTEME || it in Look.ACCENTS },
         language = if (o.has("language")) o.optString("language").takeIf { it in AppPrefs.LANGUAGES } else null,
     )
 

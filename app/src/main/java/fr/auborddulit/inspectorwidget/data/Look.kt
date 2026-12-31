@@ -18,7 +18,23 @@ object Look {
     const val COULEUR_PERSO = "custom"
 
     /** Les accents du kit, dans l'ordre du guide de style (noms des couleurs kit_<accent>). */
-    val ACCENTS = listOf("sarcelle", "bleu", "prune", "cuivre", "ocre", "vert")
+    val ACCENTS = listOf("grenat", "abricot", "genet", "sapin", "torrent", "gentiane")
+
+    /** Accents de l'ancienne palette du kit → ceux qui les remplacent (guide de style du kit, § 3). */
+    private val ANCIENS_ACCENTS = mapOf(
+        "sarcelle" to "torrent",
+        "bleu" to "gentiane",
+        "prune" to "grenat",
+        "cuivre" to "abricot",
+        "ocre" to "genet",
+        "vert" to "sapin",
+    )
+
+    /**
+     * Couleur enregistrée (réglage, widget déjà posé ou sauvegarde) → couleur d'aujourd'hui.
+     * Une valeur qui n'est pas un ancien accent revient telle quelle.
+     */
+    fun couleurActuelle(enregistree: String?): String? = ANCIENS_ACCENTS[enregistree] ?: enregistree
 
     /** Couleurs de l'ancienne version (avant le kit) quand un réglage manquait. */
     const val ANCIEN_TEXTE = 0xFFFFFFFF.toInt()
